@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1330">
+<title>My Week</title>
+<style>
+:root{
+  --bg:#0d1330;--card:#18214d;--card2:#1e295c;--line:#2b3874;
+  --text:#f1f1ff;--muted:#9ca5d6;--pink:#ff7eb6;--pink2:#ffb6d5;--soft:#ff7eb622;
+  --done:#5fe0b4;--move:#8ea2ff;--later:#ffc067;--sort:#7fb0ff;--miss:#ff6b7a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg)}
+body{min-height:100vh;
+  background:
+   radial-gradient(circle at 85% -5%,rgba(255,126,182,.22),transparent 42%),
+   radial-gradient(circle at -10% 35%,rgba(110,130,255,.14),transparent 40%),
+   var(--bg);background-attachment:fixed}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.app{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 160px)}
+
+/* header */
+.brand{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--pink2);font-size:17px;letter-spacing:.3px}
+.weekbar{display:flex;align-items:center;gap:8px;margin-top:6px}
+.weekbar h1{flex:1;margin:0;font-size:26px;font-weight:700;letter-spacing:-.3px}
+.nav{width:44px;height:44px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:22px;display:grid;place-items:center}
+.nav:active{transform:scale(.94)}
+.sub{display:flex;align-items:center;gap:10px;margin:8px 0 4px;color:var(--muted);font-size:14px}
+.pill{padding:6px 12px;border-radius:99px;background:var(--soft);color:var(--pink2);font-size:13px;font-weight:600}
+.progress{height:8px;border-radius:99px;background:var(--card);overflow:hidden;margin:10px 0 18px;border:1px solid var(--line)}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b07cff,var(--pink));border-radius:99px;transition:width .4s}
+
+/* day tiles */
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:0 0 16px}
+.dtile{aspect-ratio:1/1.3;border-radius:14px;background:var(--card);border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;transition:transform .15s,background .2s}
+.dtile:active{transform:scale(.93)}
+.dtile .dn{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.dtile .dd{font-size:19px;font-weight:700}
+.dtile .dc{font-size:10px;font-weight:700;color:var(--pink2);height:12px;line-height:12px}
+.dtile.today{border-color:var(--pink)}
+.dtile.sel{background:linear-gradient(160deg,#ff9cc8,var(--pink));border-color:var(--pink);color:#2a0d1c;box-shadow:0 6px 18px #ff7eb655}
+.dtile.sel .dn,.dtile.sel .dc{color:#2a0d1c}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 14px 8px;margin-bottom:14px}
+.card.sort{padding:6px 8px 6px 14px}
+.card.sort.open{padding-bottom:8px}
+.ddbtn{flex:1;display:flex;align-items:center;min-height:48px;font-size:17px;font-weight:700;text-align:left;gap:0}
+.ddbtn .badge{margin-left:10px;min-width:24px;height:24px;padding:0 8px;border-radius:99px;background:#7fb0ff26;color:var(--sort);font-size:13px;display:grid;place-items:center}
+.ddbtn .chev{width:20px;height:20px;margin-left:auto;margin-right:6px;color:var(--muted);transition:transform .2s}
+.card.sort.open .chev{transform:rotate(180deg)}
+.ddbody{padding-right:6px}
+.card.sort .txt{color:var(--sort)}
+.card.sort .chk{border-color:#7fb0ff88}
+.card.later{background:transparent;border:1.5px dashed #ff7eb666}
+.card.today{border-color:var(--pink);box-shadow:0 0 0 3px #ff7eb61f}
+.chead{display:flex;align-items:center;gap:8px;min-height:36px}
+.chead h2{margin:0;font-size:17px;font-weight:700;flex:1}
+.chead h2 small{font-weight:500;color:var(--muted);font-size:13px;margin-left:6px}
+.tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;background:var(--pink);color:#2a0d1c;padding:3px 8px;border-radius:99px}
+.count{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.addday{width:36px;height:36px;border-radius:12px;background:var(--card2);color:var(--pink2);font-size:22px;line-height:1}
+.hint{color:var(--muted);font-size:13px;margin:2px 0 6px}
+.empty{color:#6f78ad;font-size:14px;padding:6px 0 10px;font-style:italic}
+.toggle{color:var(--pink2);font-size:13px;font-weight:600;padding:8px 4px}
+
+/* tasks */
+.task{display:flex;align-items:center;gap:10px;border-top:1px solid #ffffff0d;min-height:52px}
+.task:first-of-type{border-top:0}
+.chk{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid #6d78b8;display:grid;place-items:center;transition:.2s}
+.chk svg{width:16px;height:16px;opacity:0;transition:.2s}
+.done .chk{background:var(--pink);border-color:var(--pink)}
+.done .chk svg{opacity:1}
+.txt{flex:1;padding:12px 0;font-size:16px;line-height:1.35;word-break:break-word;text-align:left}
+.done .txt{color:#7a83b8;text-decoration:line-through;text-decoration-color:#ff7eb688}
+.more{flex:none;width:36px;height:40px;color:var(--muted);font-size:20px}
+.bring{flex:none;padding:8px 12px;border-radius:99px;background:var(--soft);color:var(--pink2);font-size:13px;font-weight:600}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--pink);margin:0 9px}
+
+/* bottom add bar */
+.addbar{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(env(safe-area-inset-bottom) + 12px);
+  background:linear-gradient(transparent,var(--bg) 30%);z-index:5;pointer-events:none}
+.addin{pointer-events:auto}
+.addin{max-width:520px;margin:0 auto;background:var(--card2);border:1px solid var(--line);border-radius:22px;padding:8px;box-shadow:0 10px 30px #0008}
+.target{display:flex;align-items:center;gap:6px;padding:0 6px 6px;font-size:12px;color:var(--muted)}
+.target b{color:var(--pink2)}
+.target button{color:var(--muted);font-size:12px;text-decoration:underline;padding:2px 4px}
+.row{display:flex;gap:8px}
+.row input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font-size:16px;padding:10px 10px}
+.row input::placeholder{color:#7882b8}
+.plus{width:48px;height:48px;border-radius:16px;background:var(--pink);color:#2a0d1c;font-size:28px;font-weight:700;line-height:1}
+.plus:active{transform:scale(.94)}
+
+/* sheet */
+.ov{position:fixed;inset:0;background:#05081acc;opacity:0;pointer-events:none;transition:.2s;z-index:10}
+.ov.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:11;transform:translateY(105%);transition:transform .25s ease}
+.sheet.on{transform:none}
+.sheet .in{max-width:520px;margin:0 auto;background:#161e48;border:1px solid var(--line);border-bottom:0;border-radius:26px 26px 0 0;padding:10px 18px calc(env(safe-area-inset-bottom) + 18px)}
+.grab{width:40px;height:5px;border-radius:9px;background:#3a4688;margin:0 auto 12px}
+.sheet textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--text);font:inherit;font-size:16px;padding:12px;resize:none;outline:0}
+.sheet textarea:focus{border-color:var(--pink)}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;min-height:62px}
+.opt:active{transform:scale(.98)}
+.opt.on{border-color:var(--pink);background:#ff7eb61a}
+.opt .ic{flex:none;width:36px;height:36px;border-radius:12px;background:var(--soft);color:var(--pink2);display:grid;place-items:center;font-size:18px;font-weight:700}
+.opt b{display:block;font-size:16px}
+.opt small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.chips7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.chips2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.chip{height:48px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px;padding:0}
+.chip.on{background:var(--pink);border-color:var(--pink);color:#2a0d1c}
+.acts{display:flex;gap:8px;margin-top:16px}
+.act{flex:1;height:50px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:600}
+.act.later{color:var(--pink2)}
+.act.del{color:#ff8a8a}
+.act.ok{background:var(--pink);color:#2a0d1c;border-color:var(--pink)}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 110px);transform:translate(-50%,20px);opacity:0;
+  background:#fff;color:#1b1440;padding:10px 16px;border-radius:99px;font-weight:600;font-size:14px;transition:.25s;z-index:20;
+  display:flex;gap:12px;align-items:center;white-space:nowrap;box-shadow:0 8px 24px #0007}
+.toast{pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{color:#d93a86;font-weight:700}
+
+/* icons & colour groups */
+svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.opt .ic svg{width:20px;height:20px}
+.g-done .ic{background:#5fe0b41f;color:var(--done)}
+.g-move .ic{background:#8ea2ff22;color:var(--move)}
+.g-later .ic{background:#ffc0671f;color:var(--later)}
+.opt.g-done.on{border-color:var(--done);background:#5fe0b412}
+.opt.g-move.on{border-color:var(--move);background:#8ea2ff14}
+#movePanel.donep .chip{border-color:#5fe0b455}
+#movePanel.donep .chip:active{background:var(--done);color:#0d1330}
+#movePanel .chip.on{background:var(--move);border-color:var(--move);color:#10183c}
+.chip{display:flex;align-items:center;justify-content:center;gap:6px}
+.chip .ci{width:16px;height:16px}
+.hi{width:20px;height:20px;vertical-align:-4px;margin-right:8px}
+.c-sort{color:var(--sort)}.c-later{color:var(--later)}
+.card.later{border-color:#ffc06766}
+.card.later .dot{background:var(--later)}
+.card.later .bring{background:#ffc0671f;color:var(--later)}
+.card.later .toggle{color:var(--later)}
+.card.sort .addday{color:var(--sort)}
+.done .chk{background:var(--done);border-color:var(--done)}
+.done .txt{text-decoration-color:#5fe0b488}
+.dtile .mini{width:13px;height:13px;stroke-width:3}
+.dtile .dc.all{color:var(--done)}
+.dtile.sel .dc.all{color:#10402f}
+.tic{width:18px;height:18px;flex:none}
+.t-done{color:#1fae7e}.t-skip{color:#e0455a}.t-move{color:#5468e0}.t-later{color:#d9902a}.t-del{color:#d94a4a}
+
+/* done = green, missed = red */
+.task{margin:0 -8px;padding:0 8px;border-radius:12px;transition:background .2s}
+.task.done{background:#5fe0b414}
+.task.done .txt{color:var(--done)}
+.task.skipped{background:#ff6b7a14}
+.task.skipped .txt{color:#ff9aa4;text-decoration:line-through;text-decoration-color:#ff6b7a88}
+.chk.x{border-color:var(--miss);background:var(--miss)}
+.chk.x svg{opacity:1}
+.task + .task.done,.task.done + .task,.task + .task.skipped,.task.skipped + .task{border-top-color:transparent}
+.g-skip .ic{background:#ff6b7a1f;color:var(--miss)}
+.opt.g-skip.on{border-color:var(--miss);background:#ff6b7a12}
+.opt.g-later.on{border-color:var(--later)}
+.chip:disabled{opacity:.3}
+.chips3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+/* tabs */
+.card.tabs{padding:6px 14px 8px}
+.tabbar{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#0d1330;border-radius:14px;padding:4px;margin:4px -6px 8px}
+.tab{height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:700;font-size:15px;color:var(--muted)}
+.tab svg{width:18px;height:18px}
+.tab .badge{min-width:22px;height:22px;padding:0 7px;border-radius:99px;font-size:12px;display:grid;place-items:center;background:#ffffff14}
+.tab.on.t-week{background:#7fb0ff22;color:var(--sort)}
+.tab.on.t-later{background:#ffc0671f;color:var(--later)}
+.tabbody.week .txt{color:var(--sort)}
+.tabbody.week .chk{border-color:#7fb0ff88}
+.tabbody.week .task.done .txt{color:var(--done)}
+.tabbody .dot{background:var(--later)}
+.tabbody .bring{background:#ffc0671f;color:var(--later)}
+.tabtools{display:flex;align-items:center;justify-content:space-between}
+.tabtools .addday{color:var(--sort)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-4-6 4V4.5a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 10h16M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+</svg>
+<div class="app">
+  <div class="brand">My Week</div>
+  <div class="weekbar">
+    <h1 id="range"></h1>
+    <button class="nav" id="prev" aria-label="Previous week">‹</button>
+    <button class="nav" id="next" aria-label="Next week">›</button>
+  </div>
+  <div class="sub"><span id="stat"></span><span style="flex:1"></span><button class="pill" id="goToday" hidden>Back to this week</button></div>
+  <div class="progress"><i id="bar"></i></div>
+  <div class="days" id="days"></div>
+  <div id="list"></div>
+</div>
+
+<div class="addbar">
+  <div class="addin">
+    <div class="target">Adding to <b id="tgtName"></b><button id="tgtReset">change</button></div>
+    <form class="row" id="addForm" autocomplete="off">
+      <input id="addInput" placeholder="Write something to do…" enterkeyhint="done">
+      <button class="plus" type="submit" aria-label="Add">+</button>
+    </form>
+  </div>
+</div>
+
+<div class="ov" id="ov"></div>
+<div class="sheet" id="sheet"><div class="in">
+  <div class="grab"></div>
+  <textarea id="edText" rows="2"></textarea>
+  <div class="opts" id="opts">
+    <button class="opt g-done" id="oDone"><span class="ic"><svg><use href="#i-check"/></svg></span><span><b id="oDoneT">I did it</b><small id="oDoneS">Mark it as done</small></span></button>
+    <button class="opt g-skip" id="oSkip"><span class="ic"><svg><use href="#i-x"/></svg></span><span><b>Not today</b><small>Stays here in red, and moves on</small></span></button>
+    <button class="opt g-move" id="oPick"><span class="ic"><svg><use href="#i-cal"/></svg></span><span><b>Pick a day</b><small>Put it on a day this week</small></span></button>
+    <button class="opt g-later" id="oLater"><span class="ic"><svg><use href="#i-pin"/></svg></span><span><b>Keep for later</b><small>Just so I don't forget</small></span></button>
+  </div>
+  <div id="movePanel" hidden>
+    <div class="lbl" id="dayLbl"></div>
+    <div class="chips7" id="chips"></div>
+    <div class="chips3" id="chips2"></div>
+  </div>
+  <div class="acts">
+    <button class="act del" id="bDel">Delete</button>
+    <button class="act ok" id="bOk">Close</button>
+  </div>
+</div></div>
+
+<div class="toast" id="toast"><svg class="tic" id="toastIc"></svg><span id="toastMsg"></span><button id="toastUndo" hidden>Undo</button></div>
+
+<script>
+const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const SHORT=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const CHEERS=['AlhamdouliAllah'];
+const KEY='myweek.v1';
+const $=id=>document.getElementById(id);
+
+let tasks=[];
+try{tasks=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){tasks=[]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(tasks))}catch(e){}}
+
+function mondayOf(d){d=new Date(d);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d}
+function key(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function addDays(d,n){d=new Date(d);d.setDate(d.getDate()+n);return d}
+function fmt(d){return d.toLocaleDateString('en',{month:'short',day:'numeric'})}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const byOrder=(a,b)=>a.order-b.order;
+const ic=n=>`<svg><use href="#i-${n}"/></svg>`;
+
+let week=mondayOf(new Date());
+let sel=(new Date().getDay()+6)%7;   // selected day
+let addTo='day';                      // 'day' or 'week'
+let tab='week';                       // 'week' or 'later'
+let editing=null, panelMode=null, lastDeleted=null;
+
+const CHECK='<svg viewBox="0 0 24 24" stroke="#0d1330" stroke-width="3.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const XMARK='<svg viewBox="0 0 24 24" stroke="#2a0d1c" stroke-width="3.2"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+
+function row(t,kind){
+  if(kind==='later') return `<div class="task" data-id="${t.id}"><span class="dot"></span><button class="txt" data-a="open">${esc(t.text)}</button><button class="bring" data-a="bring">Add to this week</button></div>`;
+  const box=t.skipped?`<span class="chk x">${XMARK}</span>`:`<button class="chk" data-a="toggle" aria-label="Mark done">${CHECK}</button>`;
+  return `<div class="task ${t.done?'done':t.skipped?'skipped':''}" data-id="${t.id}">${box}<button class="txt" data-a="open">${esc(t.text)}</button></div>`;
+}
+
+function render(){
+  const wk=key(week), thisWk=key(mondayOf(new Date()));
+  const todayIdx=wk===thisWk?(new Date().getDay()+6)%7:-1;
+  $('range').textContent=fmt(week)+' – '+fmt(addDays(week,6));
+  $('goToday').hidden=wk===thisWk;
+
+  const mine=tasks.filter(t=>t.week===wk), act=mine.filter(t=>!t.skipped);
+  const done=act.filter(t=>t.done).length;
+  $('stat').textContent=act.length?`${done} of ${act.length} done`:'A fresh page';
+  $('bar').style.width=act.length?(done/act.length*100)+'%':'0';
+
+  $('days').innerHTML=DAYS.map((n,i)=>{
+    const l=act.filter(t=>t.day===i), d=l.filter(t=>t.done).length;
+    const c=!l.length?'':(d===l.length?'<svg class="mini"><use href="#i-check"/></svg>':d+'/'+l.length);
+    return `<button class="dtile ${i===sel?'sel':''} ${i===todayIdx?'today':''}" data-i="${i}" aria-label="${n}">
+      <span class="dn">${SHORT[i].slice(0,2)}</span><span class="dd">${addDays(week,i).getDate()}</span><span class="dc ${l.length&&d===l.length?'all':''}">${c}</span></button>`;
+  }).join('');
+
+  let h='';
+  const list=mine.filter(t=>t.day===sel).sort(byOrder);
+  h+=`<div class="card ${sel===todayIdx?'today':''}">`+
+     (list.length?list.map(t=>row(t,'day')).join(''):'<div class="empty" style="padding-top:8px">Nothing planned yet</div>')+'</div>';
+
+  const wl=mine.filter(t=>t.day==null).sort(byOrder);
+  const later=tasks.filter(t=>t.later).sort(byOrder);
+  h+=`<div class="card tabs"><div class="tabbar">
+      <button class="tab t-week ${tab==='week'?'on':''}" data-a="tab" data-t="week">${ic('list')}This week${wl.length?`<span class="badge">${wl.length}</span>`:''}</button>
+      <button class="tab t-later ${tab==='later'?'on':''}" data-a="tab" data-t="later">${ic('pin')}For later${later.length?`<span class="badge">${later.length}</span>`:''}</button>
+    </div>`;
+  if(tab==='week'){
+    h+=`<div class="tabbody week"><div class="tabtools"><div class="hint">${wl.length?'Tap a task to pick its day':'Things to do sometime this week'}</div><button class="addday" data-a="addWeek" aria-label="Add to This week">+</button></div>`+
+       wl.map(t=>row(t,'week')).join('')+'</div>';
+  }else{
+    h+='<div class="tabbody">'+(later.length?later.map(t=>row(t,'later')).join(''):'<div class="empty">Nothing saved for later.</div>')+'</div>';
+  }
+  h+='</div>';
+  $('list').innerHTML=h;
+
+  $('tgtName').textContent=addTo==='week'?'This week':DAYS[sel];
+  $('tgtReset').textContent=addTo==='week'?'switch to '+DAYS[sel]:'switch to This week';
+}
+
+/* move a task somewhere */
+function place(t,dest){
+  Object.assign(t,{later:false,done:false,skipped:false,order:Date.now()});
+  if(dest==='later') Object.assign(t,{later:true,week:null,day:null});
+  else if(dest==='next') Object.assign(t,{week:key(addDays(week,7)),day:null});
+  else if(dest==='week') Object.assign(t,{week:key(week),day:null});
+  else Object.assign(t,{week:key(week),day:dest});
+}
+const destName=d=>d==='later'?'For later':d==='next'?'next week':d==='week'?'This week':DAYS[d];
+
+/* list actions */
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]'); if(!b) return;
+  const a=b.dataset.a, el=b.closest('.task'), t=el&&tasks.find(x=>x.id===el.dataset.id);
+  if(a==='toggle'){
+    if(t.day==null&&!t.done){            // a This week item: ask which day it was done
+      const ti=key(week)===key(mondayOf(new Date()))?(new Date().getDay()+6)%7:-1;
+      if(ti>=0){t.day=ti;t.done=true;t.order=Date.now();save();render();toast(CHEERS[0]+', on '+DAYS[ti],'done');}
+      else{openSheet(t);togglePanel($('oDone'),'done');}
+      return;
+    }
+    t.done=!t.done;save();render();if(t.done)toast(CHEERS[Math.floor(Math.random()*CHEERS.length)],'done')}
+  else if(a==='open') openSheet(t);
+  else if(a==='bring'){place(t,'week');save();render();toast('Added to This week','move')}
+  else if(a==='tab'){tab=b.dataset.t;render()}
+  else if(a==='addWeek'){addTo='week';render();$('addInput').focus()}
+});
+$('days').addEventListener('click',e=>{
+  const b=e.target.closest('.dtile'); if(!b) return;
+  sel=+b.dataset.i; addTo='day'; render();
+});
+
+/* add */
+$('addForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=$('addInput').value.trim(); if(!v) return;
+  tasks.push({id:uid(),text:v,done:false,skipped:false,week:key(week),day:addTo==='week'?null:sel,later:false,order:Date.now()});
+  if(addTo==='week')tab='week';
+  $('addInput').value='';save();render();
+});
+$('tgtReset').onclick=()=>{addTo=addTo==='week'?'day':'week';if(addTo==='week')tab='week';render()};
+
+/* week nav */
+$('prev').onclick=()=>{week=addDays(week,-7);render()};
+$('next').onclick=()=>{week=addDays(week,7);render()};
+$('goToday').onclick=()=>{week=mondayOf(new Date());sel=(new Date().getDay()+6)%7;render()};
+
+/* sheet */
+function openSheet(t){
+  editing=t;
+  $('edText').value=t.text;
+  const mode=t.later?'later':t.skipped?'skipped':t.day==null?'week':'day';
+  $('oDone').hidden=mode==='later';
+  $('oSkip').hidden=mode!=='day';
+  $('oPick').hidden=mode!=='week';
+  $('oLater').hidden=mode!=='week'&&mode!=='day';
+  $('oDoneT').textContent=t.done?'Not done yet':t.skipped?'I did it after all':'I did it';
+  $('oDoneS').textContent=t.done?'Put it back on the list':'Mark it as done';
+  $('oDone').classList.toggle('on',!!t.done);
+  ['oSkip','oPick'].forEach(id=>$(id).classList.remove('on'));
+  $('opts').hidden=mode==='later';
+  if(mode==='later') showPanel('bring'); else $('movePanel').hidden=true;
+  $('ov').classList.add('on');$('sheet').classList.add('on');
+}
+function showPanel(mode){
+  panelMode=mode;
+  const t=editing;
+  $('dayLbl').textContent={skip:'Not today. Move it to…',pick:'Do it on…',bring:'Bring it into this week…',done:'Which day did you do it?'}[mode];
+  $('movePanel').classList.toggle('donep',mode==='done');
+  $('chips').innerHTML=SHORT.map((s,i)=>`<button class="chip ${mode==='pick'&&t.day===i?'on':''}" data-d="${i}" ${mode==='skip'&&t.day===i?'disabled':''}>${s}</button>`).join('');
+  let c2='';
+  if(mode!=='pick'&&mode!=='done') c2+=`<button class="chip" data-d="week">${'<svg class="ci"><use href="#i-list"/></svg>'}This week</button>`;
+  if(mode==='skip') c2+=`<button class="chip" data-d="later"><svg class="ci"><use href="#i-pin"/></svg>For later</button>`;
+  if(mode!=='bring'&&mode!=='done') c2+=`<button class="chip" data-d="next">Next week</button>`;
+  $('chips2').innerHTML=c2;
+  $('movePanel').hidden=false;
+}
+function closeSheet(){
+  if(editing){const v=$('edText').value.trim();if(v&&v!==editing.text){editing.text=v;save()}}
+  editing=null;$('ov').classList.remove('on');$('sheet').classList.remove('on');render();
+}
+function togglePanel(btn,mode){
+  const open=!$('movePanel').hidden&&panelMode===mode;
+  ['oSkip','oPick','oDone'].forEach(id=>$(id).classList.remove('on'));
+  if(open){$('movePanel').hidden=true;return}
+  btn.classList.add('on');showPanel(mode);
+}
+$('oDone').onclick=()=>{
+  if(editing.day==null&&!editing.done&&!editing.later){togglePanel($('oDone'),'done');return}
+  const d=!editing.done;editing.done=d;editing.skipped=false;save();closeSheet();
+  if(d)toast(CHEERS[Math.floor(Math.random()*CHEERS.length)],'done');
+};
+$('oSkip').onclick=()=>togglePanel($('oSkip'),'skip');
+$('oPick').onclick=()=>togglePanel($('oPick'),'pick');
+$('oLater').onclick=()=>{place(editing,'later');save();closeSheet();toast('Kept for later','later')};
+
+$('movePanel').addEventListener('click',e=>{
+  const c=e.target.closest('.chip'); if(!c||!editing||c.disabled) return;
+  const raw=c.dataset.d, dest=/^\d$/.test(raw)?+raw:raw;
+  if(panelMode==='done'){
+    Object.assign(editing,{day:dest,done:true,skipped:false,order:Date.now()});
+    save();closeSheet();toast(CHEERS[0]+', on '+DAYS[dest],'done');return;
+  }
+  if(panelMode==='skip'){
+    const v=$('edText').value.trim()||editing.text;
+    editing.text=v;editing.skipped=true;editing.done=false;
+    const copy={id:uid(),text:v};place(copy,dest);tasks.push(copy);
+    save();closeSheet();toast('Not today, moved to '+destName(dest),'skip');
+  }else{
+    place(editing,dest);save();closeSheet();toast('Moved to '+destName(dest),'move');
+  }
+});
+$('bDel').onclick=()=>{
+  lastDeleted={...editing,text:$('edText').value.trim()||editing.text};
+  tasks=tasks.filter(x=>x.id!==editing.id);editing=null;save();closeSheet();
+  toast('Deleted','del',true);
+};
+$('bOk').onclick=closeSheet;
+$('ov').onclick=closeSheet;
+
+/* toast */
+let tt;
+function toast(msg,kind,undo){
+  $('toastIc').setAttribute('class','tic t-'+(kind||'done'));
+  $('toastIc').innerHTML='<use href="#i-'+({done:'check',move:'move',later:'pin',del:'trash',skip:'x'}[kind]||'check')+'"/>';
+  $('toastMsg').textContent=msg;$('toastUndo').hidden=!undo;
+  $('toast').classList.add('on');clearTimeout(tt);
+  tt=setTimeout(()=>$('toast').classList.remove('on'),undo?3500:1800);
+}
+$('toastUndo').onclick=()=>{if(lastDeleted){tasks.push(lastDeleted);lastDeleted=null;save();render()}$('toast').classList.remove('on')};
+
+render();
+</script>
+</body>
+</html>
