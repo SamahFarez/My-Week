@@ -16,6 +16,8 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
       - run: npm install
       - run: npx cap add android
       - run: npx --yes @capacitor/assets@3 generate --android --iconBackgroundColor '#d36ee8' --splashBackgroundColor '#0d1330'
