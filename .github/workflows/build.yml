@@ -18,6 +18,7 @@ jobs:
       - uses: android-actions/setup-android@v3
       - run: npm install
       - run: npx cap add android
+      - run: npx --yes @capacitor/assets@3 generate --android --iconBackgroundColor '#d36ee8' --splashBackgroundColor '#0d1330'
       - run: npx cap sync android
       - run: chmod +x android/gradlew
       - run: cd android && ./gradlew assembleDebug
