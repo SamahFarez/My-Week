@@ -23,6 +23,15 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .app{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 160px)}
 
 /* header */
+.brandrow{display:flex;align-items:center;justify-content:space-between}
+.bk{width:34px;height:34px;border-radius:10px;color:#5d669c;display:grid;place-items:center}
+.bk svg{width:20px;height:20px}
+.bk:active{background:var(--card)}
+.bkbox{width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--text);font:12px/1.4 ui-monospace,monospace;padding:10px;resize:none;outline:0;height:84px}
+.bkbox:focus{border-color:var(--sort)}
+.bknote{color:var(--muted);font-size:13px;margin:4px 0 10px;line-height:1.4}
+.bkh{margin:0 0 4px;font-size:18px}
+.act.warn{background:var(--miss);border-color:var(--miss);color:#2a0d1c}
 .brand{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--pink2);font-size:17px;letter-spacing:.3px}
 .weekbar{display:flex;align-items:center;gap:8px;margin-top:6px}
 .weekbar h1{flex:1;margin:0;font-size:26px;font-weight:700;letter-spacing:-.3px}
@@ -113,6 +122,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .opt small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 .chips7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .chips2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.pweek{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px}
+.pweek span{font-weight:700;font-size:15px}
+.pweek button{width:44px;height:40px;border-radius:10px;font-size:22px;color:var(--move)}
+.pweek button:disabled{opacity:.25}
+.chip.dchip{height:58px;flex-direction:column;gap:0;font-size:12px}
+.chip.dchip span{color:var(--muted);font-weight:600}
+.chip.dchip b{font-size:17px}
+.chip.dchip.on span,#movePanel .chip.dchip:active span{color:inherit}
 .chip{height:48px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px;padding:0}
 .chip.on{background:var(--pink);border-color:var(--pink);color:#2a0d1c}
 .acts{display:flex;gap:8px;margin-top:16px}
@@ -196,11 +213,12 @@ svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-l
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 10h16M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.4"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
 </svg>
 <div class="app">
-  <div class="brand">My Week</div>
+  <div class="brandrow"><div class="brand">My Week</div><button class="bk" id="bkBtn" aria-label="Backup and restore"><svg><use href="#i-dots"/></svg></button></div>
   <div class="weekbar">
     <h1 id="range"></h1>
     <button class="nav" id="prev" aria-label="Previous week">‹</button>
@@ -229,18 +247,30 @@ svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-l
   <div class="opts" id="opts">
     <button class="opt g-done" id="oDone"><span class="ic"><svg><use href="#i-check"/></svg></span><span><b id="oDoneT">I did it</b><small id="oDoneS">Mark it as done</small></span></button>
     <button class="opt g-skip" id="oSkip"><span class="ic"><svg><use href="#i-x"/></svg></span><span><b>Not today</b><small>Stays here in red, and moves on</small></span></button>
-    <button class="opt g-move" id="oPick"><span class="ic"><svg><use href="#i-cal"/></svg></span><span><b>Pick a day</b><small>Put it on a day this week</small></span></button>
-    <button class="opt g-later" id="oLater"><span class="ic"><svg><use href="#i-pin"/></svg></span><span><b>Keep for later</b><small>Just so I don't forget</small></span></button>
+    <button class="opt g-move" id="oPick"><span class="ic"><svg><use href="#i-cal"/></svg></span><span><b id="oPickT">Pick a day</b><small id="oPickS">Choose the week and the day</small></span></button>
   </div>
   <div id="movePanel" hidden>
     <div class="lbl" id="dayLbl"></div>
+    <div class="pweek" id="pweek"><button id="pPrev" aria-label="Previous week">‹</button><span id="pRange"></span><button id="pNext" aria-label="Next week">›</button></div>
     <div class="chips7" id="chips"></div>
-    <div class="chips3" id="chips2"></div>
+    <div class="chips2" id="chips2"></div>
   </div>
   <div class="acts">
     <button class="act del" id="bDel">Delete</button>
     <button class="act ok" id="bOk">Close</button>
   </div>
+</div></div>
+
+<div class="sheet" id="bkSheet"><div class="in">
+  <div class="grab"></div>
+  <h3 class="bkh">Backup</h3>
+  <div class="bknote">Copy this text and keep it somewhere safe (notes, a message to yourself). It holds all your tasks.</div>
+  <textarea class="bkbox" id="bkOut" readonly></textarea>
+  <div class="acts"><button class="act ok" id="bkCopy">Copy backup</button></div>
+  <h3 class="bkh" style="margin-top:22px">Restore</h3>
+  <div class="bknote">Paste a backup here. It replaces everything currently in the app.</div>
+  <textarea class="bkbox" id="bkIn" placeholder="Paste your backup…"></textarea>
+  <div class="acts"><button class="act" id="bkClose">Close</button><button class="act" id="bkRestore">Restore</button></div>
 </div></div>
 
 <div class="toast" id="toast"><svg class="tic" id="toastIc"></svg><span id="toastMsg"></span><button id="toastUndo" hidden>Undo</button></div>
@@ -307,13 +337,13 @@ function render(){
   const later=tasks.filter(t=>t.later).sort(byOrder);
   h+=`<div class="card tabs"><div class="tabbar">
       <button class="tab t-week ${tab==='week'?'on':''}" data-a="tab" data-t="week">${ic('list')}This week${wl.length?`<span class="badge">${wl.length}</span>`:''}</button>
-      <button class="tab t-later ${tab==='later'?'on':''}" data-a="tab" data-t="later">${ic('pin')}For later${later.length?`<span class="badge">${later.length}</span>`:''}</button>
+      <button class="tab t-later ${tab==='later'?'on':''}" data-a="tab" data-t="later">${ic('pin')}Not yet done${later.length?`<span class="badge">${later.length}</span>`:''}</button>
     </div>`;
   if(tab==='week'){
     h+=`<div class="tabbody week"><div class="tabtools"><div class="hint">${wl.length?'Tap a task to pick its day':'Things to do sometime this week'}</div><button class="addday" data-a="addWeek" aria-label="Add to This week">+</button></div>`+
        wl.map(t=>row(t,'week')).join('')+'</div>';
   }else{
-    h+='<div class="tabbody">'+(later.length?later.map(t=>row(t,'later')).join(''):'<div class="empty">Nothing saved for later.</div>')+'</div>';
+    h+='<div class="tabbody">'+(later.length?later.map(t=>row(t,'later')).join(''):'<div class="empty">Nothing waiting. Tasks you haven\'t planned yet go here.</div>')+'</div>';
   }
   h+='</div>';
   $('list').innerHTML=h;
@@ -323,14 +353,20 @@ function render(){
 }
 
 /* move a task somewhere */
-function place(t,dest){
+const today0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const thisMonday=()=>mondayOf(new Date());
+function place(t,dest,wk){
+  wk=wk||week;
   Object.assign(t,{later:false,done:false,skipped:false,order:Date.now()});
   if(dest==='later') Object.assign(t,{later:true,week:null,day:null});
-  else if(dest==='next') Object.assign(t,{week:key(addDays(week,7)),day:null});
-  else if(dest==='week') Object.assign(t,{week:key(week),day:null});
-  else Object.assign(t,{week:key(week),day:dest});
+  else if(dest==='week') Object.assign(t,{week:key(wk),day:null});
+  else Object.assign(t,{week:key(wk),day:dest});
 }
-const destName=d=>d==='later'?'For later':d==='next'?'next week':d==='week'?'This week':DAYS[d];
+function destName(d,wk){
+  if(d==='later') return 'Not yet done';
+  if(d==='week') return 'the week of '+fmt(wk);
+  return SHORT[d]+' '+fmt(addDays(wk,d));
+}
 
 /* list actions */
 $('list').addEventListener('click',e=>{
@@ -345,7 +381,7 @@ $('list').addEventListener('click',e=>{
     }
     t.done=!t.done;save();render();if(t.done)toast(CHEERS[Math.floor(Math.random()*CHEERS.length)],'done')}
   else if(a==='open') openSheet(t);
-  else if(a==='bring'){place(t,'week');save();render();toast('Added to This week','move')}
+  else if(a==='bring'){const w=week<thisMonday()?thisMonday():week;place(t,'week',w);save();render();toast('Added to '+destName('week',w),'move')}
   else if(a==='tab'){tab=b.dataset.t;render()}
   else if(a==='addWeek'){addTo='week';render();$('addInput').focus()}
 });
@@ -376,8 +412,8 @@ function openSheet(t){
   const mode=t.later?'later':t.skipped?'skipped':t.day==null?'week':'day';
   $('oDone').hidden=mode==='later';
   $('oSkip').hidden=mode!=='day';
-  $('oPick').hidden=mode!=='week';
-  $('oLater').hidden=mode!=='week'&&mode!=='day';
+  $('oPick').hidden=mode!=='week'&&mode!=='day';
+  $('oPickT').textContent=mode==='day'?'Move to another day':'Pick a day';
   $('oDoneT').textContent=t.done?'Not done yet':t.skipped?'I did it after all':'I did it';
   $('oDoneS').textContent=t.done?'Put it back on the list':'Mark it as done';
   $('oDone').classList.toggle('on',!!t.done);
@@ -386,19 +422,42 @@ function openSheet(t){
   if(mode==='later') showPanel('bring'); else $('movePanel').hidden=true;
   $('ov').classList.add('on');$('sheet').classList.add('on');
 }
+let panelWeek=null;
 function showPanel(mode){
   panelMode=mode;
-  const t=editing;
-  $('dayLbl').textContent={skip:'Not today. Move it to…',pick:'Do it on…',bring:'Bring it into this week…',done:'Which day did you do it?'}[mode];
+  if(mode==='done') panelWeek=new Date(week);
+  else{ // start on the week being viewed, never in the past
+    panelWeek=week<thisMonday()?thisMonday():new Date(week);
+    // Sunday "not today": nothing left this week, jump to next week
+    if(mode==='skip'&&key(panelWeek)===key(thisMonday())&&(new Date().getDay()+6)%7===6) panelWeek=addDays(panelWeek,7);
+  }
+  $('dayLbl').textContent={skip:'Not today. When will you do it?',pick:'When will you do it?',bring:'When will you do it?',done:'Which day did you do it?'}[mode];
   $('movePanel').classList.toggle('donep',mode==='done');
-  $('chips').innerHTML=SHORT.map((s,i)=>`<button class="chip ${mode==='pick'&&t.day===i?'on':''}" data-d="${i}" ${mode==='skip'&&t.day===i?'disabled':''}>${s}</button>`).join('');
-  let c2='';
-  if(mode!=='pick'&&mode!=='done') c2+=`<button class="chip" data-d="week">${'<svg class="ci"><use href="#i-list"/></svg>'}This week</button>`;
-  if(mode==='skip') c2+=`<button class="chip" data-d="later"><svg class="ci"><use href="#i-pin"/></svg>For later</button>`;
-  if(mode!=='bring'&&mode!=='done') c2+=`<button class="chip" data-d="next">Next week</button>`;
-  $('chips2').innerHTML=c2;
+  drawPanel();
   $('movePanel').hidden=false;
 }
+function drawPanel(){
+  const t=editing, mode=panelMode, t0=today0();
+  $('pweek').hidden=mode==='done';
+  $('pRange').textContent=fmt(panelWeek)+' – '+fmt(addDays(panelWeek,6));
+  $('pPrev').disabled=key(panelWeek)<=key(thisMonday());
+  $('chips').innerHTML=SHORT.map((s,i)=>{
+    const d=addDays(panelWeek,i);
+    let off = mode==='done' ? d>t0 : d<t0;
+    if(mode==='skip'&&t.week===key(panelWeek)&&t.day===i) off=true;   // its own day
+    const on = mode!=='done'&&!t.later&&t.week===key(panelWeek)&&t.day===i&&mode!=='skip';
+    return `<button class="chip dchip ${on?'on':''}" data-d="${i}" ${off?'disabled':''}><span>${s}</span><b>${d.getDate()}</b></button>`;
+  }).join('');
+  let c2='';
+  if(mode!=='done'){
+    c2+=`<button class="chip" data-d="week"><svg class="ci"><use href="#i-list"/></svg>Sometime that week</button>`;
+    if(!t.later) c2+=`<button class="chip" data-d="later"><svg class="ci"><use href="#i-pin"/></svg>Not yet done</button>`;
+  }
+  $('chips2').innerHTML=c2;
+  $('chips2').style.gridTemplateColumns=t.later?'1fr':'1fr 1fr';
+}
+$('pPrev').onclick=()=>{if(key(panelWeek)>key(thisMonday())){panelWeek=addDays(panelWeek,-7);drawPanel()}};
+$('pNext').onclick=()=>{panelWeek=addDays(panelWeek,7);drawPanel()};
 function closeSheet(){
   if(editing){const v=$('edText').value.trim();if(v&&v!==editing.text){editing.text=v;save()}}
   editing=null;$('ov').classList.remove('on');$('sheet').classList.remove('on');render();
@@ -416,7 +475,6 @@ $('oDone').onclick=()=>{
 };
 $('oSkip').onclick=()=>togglePanel($('oSkip'),'skip');
 $('oPick').onclick=()=>togglePanel($('oPick'),'pick');
-$('oLater').onclick=()=>{place(editing,'later');save();closeSheet();toast('Kept for later','later')};
 
 $('movePanel').addEventListener('click',e=>{
   const c=e.target.closest('.chip'); if(!c||!editing||c.disabled) return;
@@ -428,10 +486,11 @@ $('movePanel').addEventListener('click',e=>{
   if(panelMode==='skip'){
     const v=$('edText').value.trim()||editing.text;
     editing.text=v;editing.skipped=true;editing.done=false;
-    const copy={id:uid(),text:v};place(copy,dest);tasks.push(copy);
-    save();closeSheet();toast('Not today, moved to '+destName(dest),'skip');
+    const copy={id:uid(),text:v};place(copy,dest,panelWeek);tasks.push(copy);
+    save();closeSheet();toast('Moved to '+destName(dest,panelWeek),'skip');
   }else{
-    place(editing,dest);save();closeSheet();toast('Moved to '+destName(dest),'move');
+    const w=new Date(panelWeek);
+    place(editing,dest,w);save();closeSheet();toast('Moved to '+destName(dest,w),dest==='later'?'later':'move');
   }
 });
 $('bDel').onclick=()=>{
@@ -440,7 +499,32 @@ $('bDel').onclick=()=>{
   toast('Deleted','del',true);
 };
 $('bOk').onclick=closeSheet;
-$('ov').onclick=closeSheet;
+$('ov').onclick=()=>{if($('bkSheet').classList.contains('on'))closeBk();else closeSheet()};
+
+/* backup & restore */
+let restoreArmed=false;
+function closeBk(){$('bkSheet').classList.remove('on');$('ov').classList.remove('on')}
+$('bkBtn').onclick=()=>{
+  $('bkOut').value='MYWEEK1'+JSON.stringify(tasks);
+  $('bkIn').value='';restoreArmed=false;
+  $('bkRestore').textContent='Restore';$('bkRestore').classList.remove('warn');
+  $('ov').classList.add('on');$('bkSheet').classList.add('on');
+};
+$('bkClose').onclick=closeBk;
+$('bkCopy').onclick=async()=>{
+  const v=$('bkOut').value;
+  try{await navigator.clipboard.writeText(v);toast('Backup copied','done')}
+  catch(e){$('bkOut').focus();$('bkOut').select();toast('Select the text and copy it','move')}
+};
+$('bkIn').oninput=()=>{restoreArmed=false;$('bkRestore').textContent='Restore';$('bkRestore').classList.remove('warn')};
+$('bkRestore').onclick=()=>{
+  let raw=$('bkIn').value.trim(), data=null;
+  if(raw.startsWith('MYWEEK1'))raw=raw.slice(7);
+  try{data=JSON.parse(raw)}catch(e){}
+  if(!Array.isArray(data)||data.some(t=>!t||typeof t.text!=='string'||!t.id)){toast('That doesn\'t look like a backup','del');return}
+  if(!restoreArmed){restoreArmed=true;$('bkRestore').textContent='Tap again to replace';$('bkRestore').classList.add('warn');return}
+  tasks=data;save();closeBk();render();toast('Restored '+data.length+' tasks','done');
+};
 
 /* toast */
 let tt;
