@@ -203,6 +203,79 @@ svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-l
 .tabbody .bring{background:#ffc0671f;color:var(--later)}
 .tabtools{display:flex;align-items:center;justify-content:space-between}
 .tabtools .addday{color:var(--sort)}
+
+/* views */
+:root{--buy:#66d9e8;--xp:#c08cff}
+.views{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px;margin:10px 0 14px}
+.vbtn{height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:14px;color:var(--muted)}
+.vbtn svg{width:17px;height:17px}
+.vbtn.on.v-week{background:#ff7eb626;color:var(--pink2)}
+.vbtn.on.v-buy{background:#66d9e826;color:var(--buy)}
+.vbtn.on.v-exp{background:#c08cff26;color:var(--xp)}
+.vtitle{font-size:26px;font-weight:700;margin:4px 0 12px;letter-spacing:-.3px}
+.secth{display:flex;align-items:center;gap:8px;min-height:40px}
+.secth h2{flex:1;margin:0;font-size:16px;font-weight:700}
+.secth .count{margin-right:4px}
+.minibtn{color:var(--muted);font-size:13px;font-weight:600;padding:8px 6px}
+#vBuy .chk{border-color:#66d9e899}
+#vBuy .task.done{background:#66d9e812}
+#vBuy .task.done .chk{background:var(--buy);border-color:var(--buy)}
+#vBuy .task.done .txt{color:#7fb9c2;text-decoration-color:#66d9e888}
+/* xp */
+.xpcard{background:linear-gradient(150deg,#3a2470,#1e1f58 55%,#18214d);border-color:#5a3f9e;padding:16px 16px 14px}
+.lvlrow{display:flex;align-items:center;gap:14px}
+.lvlbadge{flex:none;width:64px;height:64px;border-radius:20px;background:linear-gradient(150deg,#ff8cc6,#9b6bff);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#2a0d3c}
+.lvlbadge small{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.6px}
+.lvlbadge b{font-size:26px;line-height:1}
+.lvlinfo{flex:1;min-width:0}
+.lvlinfo .t{font-weight:700;font-size:15px}
+.lvlinfo .s{color:var(--muted);font-size:13px;margin-top:6px}
+.xbar{height:9px;border-radius:99px;background:#0d1330aa;overflow:hidden;margin-top:8px}
+.xbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ff7eb6,#b07cff)}
+.xstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.xs{background:#0d133066;border-radius:14px;padding:10px 12px}
+.xs small{display:block;color:var(--muted);font-size:12px;font-weight:600}
+.xs b{display:block;font-size:20px;margin-top:2px}
+.xs em{font-style:normal;color:var(--muted);font-size:12px}
+.xs.rec b{color:var(--later)}
+.xs .hot{display:inline-block;margin-left:6px;font-size:11px;font-weight:800;color:#2a0d1c;background:var(--later);padding:2px 7px;border-radius:99px;vertical-align:3px}
+.goalbtn{display:block;width:100%;text-align:left;margin-top:10px;background:#0d133066;border-radius:14px;padding:10px 12px}
+.goalbtn small{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:600}
+.goalbtn small span{color:var(--xp)}
+.xpp{flex:none;font-size:12px;font-weight:800;padding:4px 9px;border-radius:99px;background:#c08cff22;color:var(--xp)}
+.xpp.x50{background:#ff7eb626;color:var(--pink2)}
+.xpp.x10{background:#8ea2ff22;color:var(--move)}
+#vExp .chk{border-color:#c08cff99}
+#vExp .task.done{background:#c08cff12}
+#vExp .task.done .chk{background:var(--xp);border-color:var(--xp)}
+#vExp .task.done .txt{color:#a99bd0;text-decoration:none}
+.when{flex:none;color:var(--muted);font-size:12px}
+.xppick{gap:6px}
+.xppick button{text-decoration:none!important;font-weight:700;padding:3px 9px!important;border-radius:99px;background:#ffffff10;color:var(--muted)!important}
+.xppick button.on{background:#c08cff33;color:var(--xp)!important}
+#iBody .chips3 .chip.on{background:var(--xp);border-color:var(--xp);color:#21103d}
+
+/* buy categories */
+.catrow{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 12px;padding:0 16px 2px;scrollbar-width:none}
+.catrow::-webkit-scrollbar{display:none}
+.catrow.wrap{flex-wrap:wrap;margin:0;padding:0}
+.cchip{flex:none;height:38px;padding:0 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px;color:var(--muted)}
+.cchip span{font-size:12px;color:var(--buy)}
+.cchip.on{background:#66d9e826;border-color:var(--buy);color:var(--buy)}
+.cchip.add{width:38px;padding:0;justify-content:center;font-size:20px;color:var(--buy)}
+.cathead{flex:1;text-align:left;padding:0}
+.cathead h2{color:var(--buy)}
+.catpick{flex-wrap:nowrap;overflow-x:auto;gap:6px;scrollbar-width:none}
+.catpick::-webkit-scrollbar{display:none}
+.catpick button{flex:none;text-decoration:none!important;font-weight:700;padding:3px 10px!important;border-radius:99px;background:#ffffff10;color:var(--muted)!important}
+.catpick button.on{background:#66d9e830;color:var(--buy)!important}
+
+.rategrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.rategrid .chip{height:44px;font-size:16px}
+.rategrid .chip.on{background:var(--later);border-color:var(--later);color:#2a1a05}
+.rate{flex:none;display:flex;align-items:center;gap:3px;font-size:13px;font-weight:800;color:var(--later);padding:4px 6px}
+.rate svg{width:14px;height:14px;fill:var(--later);stroke:var(--later)}
+.rate.none{color:var(--muted);font-weight:600;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -214,11 +287,21 @@ svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-l
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 10h16M8 3v4M16 3v4"/></symbol>
   <symbol id="i-dots" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.4"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6l2-8H6.4M9.5 20h.01M17 20h.01" /></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3c.8 4.6 2.4 6.2 7 7-4.6.8-6.2 2.4-7 7-.8-4.6-2.4-6.2-7-7 4.6-.8 6.2-2.4 7-7zM19 16c.3 1.6.9 2.2 2.5 2.5-1.6.3-2.2.9-2.5 2.5-.3-1.6-.9-2.2-2.5-2.5 1.6-.3 2.2-.9 2.5-2.5z"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
 </svg>
 <div class="app">
   <div class="brandrow"><div class="brand">My Week</div><button class="bk" id="bkBtn" aria-label="Backup and restore"><svg><use href="#i-dots"/></svg></button></div>
+  <div class="views" id="views">
+    <button class="vbtn v-week" data-v="week"><svg><use href="#i-cal"/></svg>Week</button>
+    <button class="vbtn v-buy" data-v="buy"><svg><use href="#i-cart"/></svg>To buy</button>
+    <button class="vbtn v-exp" data-v="exp"><svg><use href="#i-spark"/></svg>New exp</button>
+  </div>
+  <div id="vWeek">
   <div class="weekbar">
     <h1 id="range"></h1>
     <button class="nav" id="prev" aria-label="Previous week">‹</button>
@@ -228,11 +311,16 @@ svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-l
   <div class="progress"><i id="bar"></i></div>
   <div class="days" id="days"></div>
   <div id="list"></div>
+  </div>
+  <div id="vBuy" hidden></div>
+  <div id="vExp" hidden></div>
 </div>
 
 <div class="addbar">
   <div class="addin">
-    <div class="target">Adding to <b id="tgtName"></b><button id="tgtReset">change</button></div>
+    <div class="target" id="tgtWeek">Adding to <b id="tgtName"></b><button id="tgtReset">change</button></div>
+    <div class="target catpick" id="tgtBuy" hidden></div>
+    <div class="target xppick" id="tgtExp" hidden>Worth <button data-x="10">+10</button><button data-x="25">+25</button><button data-x="50">+50</button>XP</div>
     <form class="row" id="addForm" autocomplete="off">
       <input id="addInput" placeholder="Write something to do…" enterkeyhint="done">
       <button class="plus" type="submit" aria-label="Add">+</button>
@@ -261,6 +349,16 @@ svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-l
   </div>
 </div></div>
 
+<div class="sheet" id="iSheet"><div class="in">
+  <div class="grab"></div>
+  <textarea id="iText" rows="2"></textarea>
+  <div id="iBody"></div>
+  <div class="acts">
+    <button class="act del" id="iDel">Delete</button>
+    <button class="act ok" id="iOk">Close</button>
+  </div>
+</div></div>
+
 <div class="sheet" id="bkSheet"><div class="in">
   <div class="grab"></div>
   <h3 class="bkh">Backup</h3>
@@ -284,7 +382,16 @@ const $=id=>document.getElementById(id);
 
 let tasks=[];
 try{tasks=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){tasks=[]}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(tasks))}catch(e){}}
+let buys=[],exps=[],settings={goal:1000,view:'week',cats:['Room','Clothes','Skincare','Food','Other']};
+try{buys=JSON.parse(localStorage.getItem('myweek.buy'))||[]}catch(e){}
+try{exps=JSON.parse(localStorage.getItem('myweek.exp'))||[]}catch(e){}
+try{settings=Object.assign(settings,JSON.parse(localStorage.getItem('myweek.set'))||{})}catch(e){}
+function save(){try{
+  localStorage.setItem(KEY,JSON.stringify(tasks));
+  localStorage.setItem('myweek.buy',JSON.stringify(buys));
+  localStorage.setItem('myweek.exp',JSON.stringify(exps));
+  localStorage.setItem('myweek.set',JSON.stringify(settings));
+}catch(e){}}
 
 function mondayOf(d){d=new Date(d);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d}
 function key(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -310,7 +417,7 @@ function row(t,kind){
   return `<div class="task ${t.done?'done':t.skipped?'skipped':''}" data-id="${t.id}">${box}<button class="txt" data-a="open">${esc(t.text)}</button></div>`;
 }
 
-function render(){
+function renderWeek(){
   const wk=key(week), thisWk=key(mondayOf(new Date()));
   const todayIdx=wk===thisWk?(new Date().getDay()+6)%7:-1;
   $('range').textContent=fmt(week)+' – '+fmt(addDays(week,6));
@@ -392,12 +499,21 @@ $('days').addEventListener('click',e=>{
 
 /* add */
 $('addForm').addEventListener('submit',e=>{
+  if(view==='week') return;
+  e.preventDefault();e.stopImmediatePropagation();
+  const v=$('addInput').value.trim(); if(!v) return;
+  if(view==='buy') buys.push({id:uid(),text:v,done:false,cat:buyCat,order:Date.now()});
+  else exps.push({id:uid(),text:v,xp:xpSel,done:false,doneAt:null,order:Date.now()});
+  $('addInput').value='';save();render();
+});
+$('addForm').addEventListener('submit',e=>{
   e.preventDefault();
   const v=$('addInput').value.trim(); if(!v) return;
   tasks.push({id:uid(),text:v,done:false,skipped:false,week:key(week),day:addTo==='week'?null:sel,later:false,order:Date.now()});
   if(addTo==='week')tab='week';
   $('addInput').value='';save();render();
 });
+/* add to buy / exp lists (runs first, see addForm capture below) */
 $('tgtReset').onclick=()=>{addTo=addTo==='week'?'day':'week';if(addTo==='week')tab='week';render()};
 
 /* week nav */
@@ -499,13 +615,13 @@ $('bDel').onclick=()=>{
   toast('Deleted','del',true);
 };
 $('bOk').onclick=closeSheet;
-$('ov').onclick=()=>{if($('bkSheet').classList.contains('on'))closeBk();else closeSheet()};
+$('ov').onclick=()=>{if($('bkSheet').classList.contains('on'))closeBk();else if($('iSheet').classList.contains('on'))closeI();else closeSheet()};
 
 /* backup & restore */
 let restoreArmed=false;
 function closeBk(){$('bkSheet').classList.remove('on');$('ov').classList.remove('on')}
 $('bkBtn').onclick=()=>{
-  $('bkOut').value='MYWEEK1'+JSON.stringify(tasks);
+  $('bkOut').value='MYWEEK2'+JSON.stringify({tasks,buys,exps,settings});
   $('bkIn').value='';restoreArmed=false;
   $('bkRestore').textContent='Restore';$('bkRestore').classList.remove('warn');
   $('ov').classList.add('on');$('bkSheet').classList.add('on');
@@ -519,11 +635,14 @@ $('bkCopy').onclick=async()=>{
 $('bkIn').oninput=()=>{restoreArmed=false;$('bkRestore').textContent='Restore';$('bkRestore').classList.remove('warn')};
 $('bkRestore').onclick=()=>{
   let raw=$('bkIn').value.trim(), data=null;
-  if(raw.startsWith('MYWEEK1'))raw=raw.slice(7);
+  if(raw.startsWith('MYWEEK1')||raw.startsWith('MYWEEK2'))raw=raw.slice(7);
   try{data=JSON.parse(raw)}catch(e){}
-  if(!Array.isArray(data)||data.some(t=>!t||typeof t.text!=='string'||!t.id)){toast('That doesn\'t look like a backup','del');return}
+  if(Array.isArray(data))data={tasks:data};
+  const okList=a=>Array.isArray(a)&&!a.some(t=>!t||typeof t.text!=='string'||!t.id);
+  if(!data||!okList(data.tasks)||(data.buys&&!okList(data.buys))||(data.exps&&!okList(data.exps))){toast('That doesn\'t look like a backup','del');return}
   if(!restoreArmed){restoreArmed=true;$('bkRestore').textContent='Tap again to replace';$('bkRestore').classList.add('warn');return}
-  tasks=data;save();closeBk();render();toast('Restored '+data.length+' tasks','done');
+  tasks=data.tasks;buys=data.buys||[];exps=data.exps||[];if(data.settings)settings=Object.assign(settings,data.settings);
+  save();closeBk();render();toast('Backup restored','done');
 };
 
 /* toast */
@@ -536,6 +655,205 @@ function toast(msg,kind,undo){
   tt=setTimeout(()=>$('toast').classList.remove('on'),undo?3500:1800);
 }
 $('toastUndo').onclick=()=>{if(lastDeleted){tasks.push(lastDeleted);lastDeleted=null;save();render()}$('toast').classList.remove('on')};
+
+/* ===== views ===== */
+let view=['week','buy','exp'].includes(settings.view)?settings.view:'week';
+let xpSel=25, triedOpen=false, iItem=null, iKind=null;
+const XP=[10,25,50], XPN={10:'Small',25:'Medium',50:'Big'};
+const PH={week:'Write something to do…',buy:'Add something to buy…',exp:'Something new to try…'};
+function render(){
+  ['week','buy','exp'].forEach(v=>{
+    $('v'+v[0].toUpperCase()+v.slice(1)).hidden=view!==v;
+    document.querySelector('.vbtn.v-'+v).classList.toggle('on',view===v);
+  });
+  $('tgtWeek').hidden=view!=='week';
+  $('tgtExp').hidden=view!=='exp';
+  $('tgtBuy').hidden=view!=='buy';
+  $('addInput').placeholder=PH[view];
+  document.querySelectorAll('#tgtExp button').forEach(b=>b.classList.toggle('on',+b.dataset.x===xpSel));
+  if(view==='week')renderWeek();else if(view==='buy')renderBuy();else renderExp();
+}
+$('views').addEventListener('click',e=>{
+  const b=e.target.closest('.vbtn');if(!b)return;
+  view=b.dataset.v;settings.view=view;save();render();window.scrollTo(0,0);
+});
+$('tgtExp').addEventListener('click',e=>{const b=e.target.closest('button');if(b){xpSel=+b.dataset.x;render()}});
+
+/* ---- to buy ---- */
+function simpleRow(t,a){
+  return `<div class="task ${t.done?'done':''}" data-id="${t.id}"><button class="chk" data-a="${a}done" aria-label="Done">${CHECK}</button><button class="txt" data-a="${a}open">${esc(t.text)}</button>`;
+}
+let buyFilter='all';
+let buyCat=settings.cats[0]||'Other';
+const catOf=b=>settings.cats.includes(b.cat)?b.cat:'Other';
+function ensureOther(){if(!settings.cats.includes('Other'))settings.cats.push('Other')}
+function renderBuy(){
+  ensureOther();
+  if(!settings.cats.includes(buyCat))buyCat=settings.cats[0];
+  if(buyFilter!=='all'&&!settings.cats.includes(buyFilter))buyFilter='all';
+  const cats=settings.cats;
+  const todoAll=buys.filter(b=>!b.done);
+  let h='<div class="vtitle">To buy</div><div class="catrow">';
+  h+=`<button class="cchip ${buyFilter==='all'?'on':''}" data-f="all">All<span>${todoAll.length||''}</span></button>`;
+  h+=cats.map(c=>{const n=todoAll.filter(b=>catOf(b)===c).length;return `<button class="cchip ${buyFilter===c?'on':''}" data-f="${esc(c)}">${esc(c)}<span>${n||''}</span></button>`}).join('');
+  h+=`<button class="cchip add" data-a="catnew" aria-label="New category">+</button></div>`;
+  const shown=buyFilter==='all'?cats:[buyFilter];
+  let any=false;
+  shown.forEach(c=>{
+    const items=todoAll.filter(b=>catOf(b)===c).sort(byOrder);
+    if(!items.length&&buyFilter==='all')return;
+    any=true;
+    h+=`<div class="card"><div class="secth"><button class="cathead" data-a="catedit" data-c="${esc(c)}"><h2>${esc(c)}</h2></button><span class="count">${items.length||''}</span></div>`+
+       (items.length?items.map(b=>simpleRow(b,'b')+'</div>').join(''):'<div class="empty">Nothing here yet</div>')+'</div>';
+  });
+  if(!any)h+='<div class="card"><div class="empty" style="padding-top:8px">Nothing to buy right now</div></div>';
+  const got=buys.filter(b=>b.done&&(buyFilter==='all'||catOf(b)===buyFilter)).sort(byOrder);
+  if(got.length){
+    h+=`<div class="card"><div class="secth"><h2>Bought</h2><span class="count">${got.length}</span><button class="minibtn" data-a="bclear">Clear</button></div>`+
+       got.map(b=>simpleRow(b,'b')+(buyFilter==='all'?`<span class="when">${esc(catOf(b))}</span>`:'')+'</div>').join('')+'</div>';
+  }
+  $('vBuy').innerHTML=h;
+  $('tgtBuy').innerHTML='In '+cats.map(c=>`<button class="${c===buyCat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+}
+$('tgtBuy').addEventListener('click',e=>{const b=e.target.closest('button');if(b){buyCat=b.dataset.c;render()}});
+$('vBuy').addEventListener('click',e=>{
+  const f=e.target.closest('[data-f]');
+  if(f){buyFilter=f.dataset.f;if(buyFilter!=='all')buyCat=buyFilter;render();return}
+  const b=e.target.closest('[data-a]');if(!b)return;
+  if(b.dataset.a==='catnew'){openI(null,'newcat');return}
+  if(b.dataset.a==='catedit'){openI(null,'catedit',b.dataset.c);return}
+});
+$('vBuy').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const el=b.closest('.task'), t=el&&buys.find(x=>x.id===el.dataset.id), a=b.dataset.a;
+  if(a==='bdone'){t.done=!t.done;t.order=Date.now();save();render();if(t.done)toast('Bought','done')}
+  else if(a==='bopen')openI(t,'buy');
+  else if(a==='bclear'){buys=buys.filter(x=>!x.done);save();render();toast('Cleared','del')}
+});
+
+/* ---- new exp ---- */
+const wkOf=iso=>key(mondayOf(new Date(iso+'T12:00:00')));
+function xpStats(){
+  const yr=String(new Date().getFullYear()), done=exps.filter(e=>e.done&&e.doneAt);
+  const yearXP=done.filter(e=>e.doneAt.startsWith(yr)).reduce((s,e)=>s+e.xp,0);
+  const byWeek={};done.forEach(e=>{const k=wkOf(e.doneAt);byWeek[k]=(byWeek[k]||0)+e.xp});
+  const cur=key(mondayOf(new Date())), weekXP=byWeek[cur]||0;
+  let best=0,bestWk=null;
+  Object.entries(byWeek).forEach(([k,v])=>{if(k!==cur&&v>best){best=v;bestWk=k}});
+  return {yr,yearXP,weekXP,prevBest:best,bestWk,level:Math.floor(yearXP/100)+1,into:yearXP%100};
+}
+function renderExp(){
+  const st=xpStats();
+  const recNow=st.weekXP>st.prevBest&&st.weekXP>0;
+  const recXP=Math.max(st.weekXP,st.prevBest);
+  const recWhen=recNow?'this week':st.bestWk?'week of '+fmt(new Date(st.bestWk+'T12:00:00')):'no record yet';
+  const gp=Math.min(100,st.yearXP/settings.goal*100);
+  let h=`<div class="vtitle">New exp</div>
+  <div class="card xpcard">
+    <div class="lvlrow"><div class="lvlbadge"><small>Level</small><b>${st.level}</b></div>
+      <div class="lvlinfo"><div class="t">${st.into} / 100 XP</div><div class="xbar"><i style="width:${st.into}%"></i></div><div class="s">${100-st.into} XP to level ${st.level+1}</div></div></div>
+    <div class="xstats">
+      <div class="xs"><small>This week</small><b>${st.weekXP} XP</b><em>${recNow?'Record week!':st.prevBest?(st.prevBest-st.weekXP+1)+' XP to beat the record':'Try something new'}</em></div>
+      <div class="xs rec"><small>Record week</small><b>${recXP} XP${recNow?'<span class="hot">New!</span>':''}</b><em>${recWhen}</em></div>
+    </div>
+    <button class="goalbtn" data-a="goal"><small>Goal ${st.yr}<span>${st.yearXP} / ${settings.goal} XP</span></small><div class="xbar"><i style="width:${gp}%"></i></div></button>
+  </div>`;
+  const todo=exps.filter(e=>!e.done).sort(byOrder), tried=exps.filter(e=>e.done).sort((a,b)=>(b.doneAt||'').localeCompare(a.doneAt||'')||b.order-a.order);
+  h+='<div class="card"><div class="secth"><h2>To try</h2></div>'+
+     (todo.length?todo.map(e=>simpleRow(e,'x')+`<span class="xpp x${e.xp}">+${e.xp}</span></div>`).join(''):'<div class="empty">Write down something new you want to try.</div>')+'</div>';
+  if(tried.length){
+    h+=`<div class="card"><div class="secth"><h2>Tried</h2><span class="count">${tried.length}</span><button class="toggle" data-a="xtoggle">${triedOpen?'Hide':'Show'}</button></div>`;
+    if(triedOpen) h+=tried.map(e=>simpleRow(e,'x')+(e.rating?`<button class="rate" data-a="xopen"><svg><use href="#i-star"/></svg>${e.rating}</button>`:`<button class="rate none" data-a="xopen">Rate</button>`)+`<span class="when">${e.doneAt?fmt(new Date(e.doneAt+'T12:00:00')):''}</span><span class="xpp x${e.xp}">+${e.xp}</span></div>`).join('');
+    h+='</div>';
+  }
+  $('vExp').innerHTML=h;
+}
+function finishExp(t){
+  const before=xpStats();
+  t.done=true;t.doneAt=key(new Date());t.order=Date.now();save();
+  const after=xpStats();
+  render();
+  if(after.level>before.level) toast('Level '+after.level+'! +'+t.xp+' XP','done');
+  else if(after.prevBest>0&&after.weekXP>after.prevBest&&before.weekXP<=before.prevBest) toast('New weekly record! +'+t.xp+' XP','done');
+  else toast('+'+t.xp+' XP, AlhamdouliAllah','done');
+  triedOpen=true;render();
+}
+$('vExp').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const el=b.closest('.task'), t=el&&exps.find(x=>x.id===el.dataset.id), a=b.dataset.a;
+  if(a==='xdone'){if(t.done){t.done=false;t.doneAt=null;save();render()}else finishExp(t)}
+  else if(a==='xopen')openI(t,'exp');
+  else if(a==='xtoggle'){triedOpen=!triedOpen;render()}
+  else if(a==='goal')openI(null,'goal');
+});
+
+/* ---- item sheet (buy / exp / goal) ---- */
+function drawI(){
+  const t=iItem;let h='';
+  if(iKind==='exp'){
+    h+='<div class="lbl">Experience points</div><div class="chips3">'+XP.map(x=>`<button class="chip ${t.xp===x?'on':''}" data-x="${x}">${XPN[x]} +${x}</button>`).join('')+'</div>';
+    if(t.done) h+='<div class="lbl">How was it? '+(t.rating?t.rating+'/10':'')+'</div><div class="rategrid">'+[1,2,3,4,5,6,7,8,9,10].map(r=>`<button class="chip ${t.rating===r?'on':''}" data-r="${r}">${r}</button>`).join('')+'</div>';
+    h+=`<div class="opts"><button class="opt g-done" data-i="done"><span class="ic"><svg><use href="#i-${t.done?'x':'check'}"/></svg></span><span><b>${t.done?'Not done yet':'I tried it!'}</b><small>${t.done?'Take the XP back off':'Earn +'+t.xp+' XP'}</small></span></button></div>`;
+  }else if(iKind==='newcat'||iKind==='catedit'){
+    h+=`<div class="bknote" style="margin-top:10px">${iKind==='newcat'?'Name your new category.':'Rename this category. Deleting it moves its items to Other.'}</div>`;
+  }else if(iKind==='buy'){
+    h+='<div class="lbl">Category</div><div class="catrow wrap">'+settings.cats.map(c=>`<button class="cchip ${catOf(t)===c?'on':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')+'</div>';
+    h+=`<div class="opts"><button class="opt g-done" data-i="done"><span class="ic"><svg><use href="#i-${t.done?'x':'check'}"/></svg></span><span><b>${t.done?'Not bought yet':'Bought it'}</b><small>${t.done?'Put it back on the list':'Tick it off'}</small></span></button></div>`;
+  }else{
+    h+='<div class="lbl">XP goal for '+new Date().getFullYear()+'</div><div class="chips3" style="grid-template-columns:repeat(4,1fr)">'+[500,1000,2000,3000].map(g=>`<button class="chip ${settings.goal===g?'on':''}" data-g="${g}">${g}</button>`).join('')+'</div>';
+  }
+  $('iBody').innerHTML=h;
+}
+let iCat=null;
+function openI(t,kind,cat){
+  iItem=t;iKind=kind;iCat=cat||null;
+  $('iText').hidden=kind==='goal';
+  $('iDel').hidden=kind==='goal'||kind==='newcat'||(kind==='catedit'&&cat==='Other');
+  $('iText').placeholder=kind==='newcat'?'e.g. Gifts, Books, Kitchen…':'';
+  if(t)$('iText').value=t.text;
+  if(kind==='newcat')$('iText').value='';
+  if(kind==='catedit')$('iText').value=cat;
+  drawI();$('ov').classList.add('on');$('iSheet').classList.add('on');
+}
+function closeI(){
+  const nv=$('iText').value.trim().slice(0,24);
+  if(iKind==='newcat'&&nv&&!settings.cats.includes(nv)){
+    settings.cats.splice(Math.max(0,settings.cats.indexOf('Other')),0,nv);buyCat=nv;buyFilter=nv;save();
+  }
+  if(iKind==='catedit'&&iCat&&nv&&nv!==iCat&&!settings.cats.includes(nv)&&iCat!=='Other'){
+    settings.cats[settings.cats.indexOf(iCat)]=nv;
+    buys.forEach(b=>{if(b.cat===iCat)b.cat=nv});
+    if(buyCat===iCat)buyCat=nv;if(buyFilter===iCat)buyFilter=nv;save();
+  }
+  iKind=null;iCat=null;
+  if(iItem){const v=$('iText').value.trim();if(v)iItem.text=v;save()}
+  iItem=null;$('iSheet').classList.remove('on');$('ov').classList.remove('on');render();
+}
+$('iBody').addEventListener('click',e=>{
+  const c=e.target.closest('button');if(!c)return;
+  if(c.dataset.x){iItem.xp=+c.dataset.x;save();drawI();return}
+  if(c.dataset.r){iItem.rating=iItem.rating===+c.dataset.r?null:+c.dataset.r;save();drawI();return}
+  if(c.dataset.cat){iItem.cat=c.dataset.cat;save();drawI();return}
+  if(c.dataset.g){settings.goal=+c.dataset.g;save();closeI();return}
+  if(c.dataset.i==='done'){
+    const t=iItem;
+    if(iKind==='buy'){t.done=!t.done;t.order=Date.now();closeI();return}
+    const v=$('iText').value.trim();if(v)t.text=v;
+    iItem=null;$('iSheet').classList.remove('on');$('ov').classList.remove('on');
+    if(t.done){t.done=false;t.doneAt=null;save();render()}else finishExp(t);
+  }
+});
+$('iDel').onclick=()=>{
+  if(iKind==='catedit'){
+    const c=iCat;settings.cats=settings.cats.filter(x=>x!==c);ensureOther();
+    buys.forEach(b=>{if(b.cat===c)b.cat='Other'});
+    if(buyFilter===c)buyFilter='all';iKind=null;iCat=null;save();
+    $('iSheet').classList.remove('on');$('ov').classList.remove('on');render();toast('Category deleted','del');return;
+  }
+  if(iKind==='buy')buys=buys.filter(x=>x!==iItem);else exps=exps.filter(x=>x!==iItem);
+  iItem=null;save();closeI();toast('Deleted','del');
+};
+$('iOk').onclick=closeI;
 
 render();
 </script>
