@@ -276,6 +276,62 @@ svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-l
 .rate{flex:none;display:flex;align-items:center;gap:3px;font-size:13px;font-weight:800;color:var(--later);padding:4px 6px}
 .rate svg{width:14px;height:14px;fill:var(--later);stroke:var(--later)}
 .rate.none{color:var(--muted);font-weight:600;text-decoration:underline}
+
+/* priority colours */
+:root{--p1:#ff5c8a;--p2:#a98bff;--p3:#ffb35c;--p4:#7e88b8}
+.task.p1:not(.done):not(.skipped){background:#ff5c8a33}
+.task.p2:not(.done):not(.skipped){background:#a98bff30}
+.task.p3:not(.done):not(.skipped){background:#ffb35c2b}
+.task.p4:not(.done):not(.skipped){background:#7e88b826}
+.task.p1:not(.done):not(.skipped) .chk{border-color:#ff5c8a;background:transparent}
+.task.p2:not(.done):not(.skipped) .chk{border-color:#a98bff;background:transparent}
+.task.p3:not(.done):not(.skipped) .chk{border-color:#ffb35c;background:transparent}
+.task.p4:not(.done):not(.skipped) .chk{border-color:#7e88b8;background:transparent}
+.task.p1,.task.p2,.task.p3,.task.p4{border-top-color:transparent!important;margin-top:4px}
+.task.p1+.task,.task.p2+.task,.task.p3+.task,.task.p4+.task{border-top-color:transparent}
+.pripick{gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.pripick::-webkit-scrollbar{display:none}
+.pp{flex:none;display:flex;align-items:center;gap:5px;text-decoration:none!important;font-weight:700;padding:4px 10px!important;border-radius:99px;background:#ffffff0d;color:var(--muted)!important;font-size:12px!important}
+.pp i{width:9px;height:9px;border-radius:50%}
+.pp.p1 i{background:var(--p1)}.pp.p2 i{background:var(--p2)}.pp.p3 i{background:var(--p3)}.pp.p4 i{background:var(--p4)}
+.pp.on.p1{background:#ff5c8a2e;color:var(--p1)!important}
+.pp.on.p2{background:#a98bff2e;color:var(--p2)!important}
+.pp.on.p3{background:#ffb35c2e;color:var(--p3)!important}
+.pp.on.p4{background:#7e88b82e;color:#b5bde6!important}
+.matrix{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mx{position:relative;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px 10px 26px;min-height:64px}
+.mx i{position:absolute;left:11px;top:14px;width:9px;height:9px;border-radius:50%}
+.mx b{display:block;font-size:15px}
+.mx small{display:block;color:var(--muted);font-size:11.5px;margin-top:3px;line-height:1.3}
+.mx.p1 i{background:var(--p1)}.mx.p2 i{background:var(--p2)}.mx.p3 i{background:var(--p3)}.mx.p4 i{background:var(--p4)}
+.mx.on.p1{border-color:var(--p1);background:#ff5c8a1c}
+.mx.on.p2{border-color:var(--p2);background:#a98bff1c}
+.mx.on.p3{border-color:var(--p3);background:#ffb35c1c}
+.mx.on.p4{border-color:var(--p4);background:#7e88b81c}
+.card.today{border-color:var(--line);box-shadow:none}
+.ptag{flex:none;font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;margin-right:2px;letter-spacing:.2px}
+.ptag.p1{background:#ff5c8a33;color:#ff8fb0}
+.ptag.p2{background:#a98bff33;color:#c6b3ff}
+.ptag.p3{background:#ffb35c33;color:#ffc98c}
+.ptag.p4{background:#7e88b833;color:#b5bde6}
+
+.remtog{display:flex;align-items:center;justify-content:space-between;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:600;font-size:15px}
+.remtog i{width:46px;height:28px;border-radius:99px;background:#2b3874;position:relative;transition:.2s}
+.remtog i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#9ca5d6;transition:.2s}
+.remtog.on i{background:var(--pink)}
+.remtog.on i::after{left:21px;background:#fff}
+.remtimes{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.remtimes .chip{height:42px;font-size:13px}
+.remtimes .chip.on{background:var(--pink);border-color:var(--pink);color:#2a0d1c}
+.sheet .in{max-height:92vh;overflow-y:auto;overscroll-behavior:contain}
+
+.g80{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);padding:4px 2px 8px;font-weight:600}
+.g80 span:first-child{flex:none}
+.g80bar{flex:1;height:6px;border-radius:99px;background:#0d1330;overflow:hidden}
+.g80bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#b07cff,var(--pink))}
+.g80 b{flex:none;color:var(--text);font-size:12.5px}
+.g80.ok{color:var(--done)}
+.g80.ok .g80bar i{background:var(--done)}
 </style>
 </head>
 <body>
@@ -291,6 +347,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-l
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3c.8 4.6 2.4 6.2 7 7-4.6.8-6.2 2.4-7 7-.8-4.6-2.4-6.2-7-7 4.6-.8 6.2-2.4 7-7zM19 16c.3 1.6.9 2.2 2.5 2.5-1.6.3-2.2.9-2.5 2.5-.3-1.6-.9-2.2-2.5-2.5 1.6-.3 2.2-.9 2.5-2.5z"/></symbol>
   <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
 </svg>
@@ -318,6 +375,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-l
 
 <div class="addbar">
   <div class="addin">
+    <div class="target pripick" id="tgtPri"></div>
     <div class="target" id="tgtWeek">Adding to <b id="tgtName"></b><button id="tgtReset">change</button></div>
     <div class="target catpick" id="tgtBuy" hidden></div>
     <div class="target xppick" id="tgtExp" hidden>Worth <button data-x="10">+10</button><button data-x="25">+25</button><button data-x="50">+50</button>XP</div>
@@ -332,8 +390,10 @@ svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-l
 <div class="sheet" id="sheet"><div class="in">
   <div class="grab"></div>
   <textarea id="edText" rows="2"></textarea>
+  <div id="priBox"></div>
   <div class="opts" id="opts">
     <button class="opt g-done" id="oDone"><span class="ic"><svg><use href="#i-check"/></svg></span><span><b id="oDoneT">I did it</b><small id="oDoneS">Mark it as done</small></span></button>
+    <button class="opt g-move" id="oUnskip"><span class="ic"><svg><use href="#i-undo"/></svg></span><span><b>Undo not today</b><small>Bring it back as a normal task</small></span></button>
     <button class="opt g-skip" id="oSkip"><span class="ic"><svg><use href="#i-x"/></svg></span><span><b>Not today</b><small>Stays here in red, and moves on</small></span></button>
     <button class="opt g-move" id="oPick"><span class="ic"><svg><use href="#i-cal"/></svg></span><span><b id="oPickT">Pick a day</b><small id="oPickS">Choose the week and the day</small></span></button>
   </div>
@@ -361,7 +421,16 @@ svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-l
 
 <div class="sheet" id="bkSheet"><div class="in">
   <div class="grab"></div>
-  <h3 class="bkh">Backup</h3>
+  <h3 class="bkh">Reminders</h3>
+  <div class="bknote">Get a notification when you still have <b style="color:var(--p1)">Do now</b> or <b style="color:var(--p3)">Quick</b> tasks not done.</div>
+  <button class="remtog" id="remTog"><span>Urgent task reminders</span><i></i></button>
+  <div class="lbl">Remind me at</div>
+  <div class="remtimes" id="remTimes"></div>
+  <button class="remtog" id="g80Tog" style="margin-top:14px"><span>80/20 evening check</span><i></i></button>
+  <div class="bknote" style="margin-top:6px">Tells you how many tasks are left to reach 80% of your day, so you finish them or plan them for another day.</div>
+  <div class="remtimes" id="g80Times" style="grid-template-columns:repeat(4,1fr)"></div>
+  <div class="bknote" id="remNote" style="margin-top:8px"></div>
+  <h3 class="bkh" style="margin-top:22px">Backup</h3>
   <div class="bknote">Copy this text and keep it somewhere safe (notes, a message to yourself). It holds all your tasks.</div>
   <textarea class="bkbox" id="bkOut" readonly></textarea>
   <div class="acts"><button class="act ok" id="bkCopy">Copy backup</button></div>
@@ -382,7 +451,7 @@ const $=id=>document.getElementById(id);
 
 let tasks=[];
 try{tasks=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){tasks=[]}
-let buys=[],exps=[],settings={goal:1000,view:'week',cats:['Room','Clothes','Skincare','Food','Other']};
+let buys=[],exps=[],settings={remind:true,remTimes:[9,18],goal80:true,g80Time:20,goal:1000,view:'week',cats:['Room','Clothes','Skincare','Food','Other']};
 try{buys=JSON.parse(localStorage.getItem('myweek.buy'))||[]}catch(e){}
 try{exps=JSON.parse(localStorage.getItem('myweek.exp'))||[]}catch(e){}
 try{settings=Object.assign(settings,JSON.parse(localStorage.getItem('myweek.set'))||{})}catch(e){}
@@ -391,7 +460,9 @@ function save(){try{
   localStorage.setItem('myweek.buy',JSON.stringify(buys));
   localStorage.setItem('myweek.exp',JSON.stringify(exps));
   localStorage.setItem('myweek.set',JSON.stringify(settings));
-}catch(e){}}
+}catch(e){}
+  if(typeof scheduleReminders==='function'){clearTimeout(save._t);save._t=setTimeout(scheduleReminders,600)}
+}
 
 function mondayOf(d){d=new Date(d);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d}
 function key(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -400,6 +471,11 @@ function fmt(d){return d.toLocaleDateString('en',{month:'short',day:'numeric'})}
 function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const byOrder=(a,b)=>a.order-b.order;
+/* urgent / important: 1 do now, 2 plan it, 3 quick, 4 low, none last */
+const PRI={1:{n:'Do now',u:'Urgent',i:'Important'},2:{n:'Plan it',u:'Not urgent',i:'Important'},3:{n:'Quick',u:'Urgent',i:'Not important'},4:{n:'Low',u:'Not urgent',i:'Not important'}};
+const pRank=t=>(t.skipped?20:t.done?10:0)+(t.p||5);
+const byPri=(a,b)=>pRank(a)-pRank(b)||a.order-b.order;
+let priSel=null;
 const ic=n=>`<svg><use href="#i-${n}"/></svg>`;
 
 let week=mondayOf(new Date());
@@ -414,9 +490,19 @@ const XMARK='<svg viewBox="0 0 24 24" stroke="#2a0d1c" stroke-width="3.2"><path 
 function row(t,kind){
   if(kind==='later') return `<div class="task" data-id="${t.id}"><span class="dot"></span><button class="txt" data-a="open">${esc(t.text)}</button><button class="bring" data-a="bring">Add to this week</button></div>`;
   const box=t.skipped?`<span class="chk x">${XMARK}</span>`:`<button class="chk" data-a="toggle" aria-label="Mark done">${CHECK}</button>`;
-  return `<div class="task ${t.done?'done':t.skipped?'skipped':''}" data-id="${t.id}">${box}<button class="txt" data-a="open">${esc(t.text)}</button></div>`;
+  return `<div class="task ${t.done?'done':t.skipped?'skipped':''} ${t.p?'p'+t.p:''}" data-id="${t.id}">${box}<button class="txt" data-a="open">${esc(t.text)}</button>${t.p&&!t.done&&!t.skipped?`<span class="ptag p${t.p}">${PRI[t.p].n}</span>`:''}</div>`;
 }
 
+function goal80Info(list){
+  const act=list.filter(t=>!t.skipped), done=act.filter(t=>t.done).length;
+  const need=Math.max(0,Math.ceil(act.length*0.8)-done);
+  return {total:act.length,done,need};
+}
+function goal80Line(list){
+  const g=goal80Info(list); if(g.total<2) return '';
+  const pct=Math.round(g.done/g.total*100);
+  return `<div class="g80 ${g.need?'':'ok'}"><span>${g.need?g.need+' more to reach 80%':'80% reached'}</span><span class="g80bar"><i style="width:${Math.min(100,pct/0.8)}%"></i></span><b>${pct}%</b></div>`;
+}
 function renderWeek(){
   const wk=key(week), thisWk=key(mondayOf(new Date()));
   const todayIdx=wk===thisWk?(new Date().getDay()+6)%7:-1;
@@ -436,11 +522,11 @@ function renderWeek(){
   }).join('');
 
   let h='';
-  const list=mine.filter(t=>t.day===sel).sort(byOrder);
-  h+=`<div class="card ${sel===todayIdx?'today':''}">`+
+  const list=mine.filter(t=>t.day===sel).sort(byPri);
+  h+=`<div class="card ${sel===todayIdx?'today':''}">`+goal80Line(list)+
      (list.length?list.map(t=>row(t,'day')).join(''):'<div class="empty" style="padding-top:8px">Nothing planned yet</div>')+'</div>';
 
-  const wl=mine.filter(t=>t.day==null).sort(byOrder);
+  const wl=mine.filter(t=>t.day==null).sort(byPri);
   const later=tasks.filter(t=>t.later).sort(byOrder);
   h+=`<div class="card tabs"><div class="tabbar">
       <button class="tab t-week ${tab==='week'?'on':''}" data-a="tab" data-t="week">${ic('list')}This week${wl.length?`<span class="badge">${wl.length}</span>`:''}</button>
@@ -509,7 +595,7 @@ $('addForm').addEventListener('submit',e=>{
 $('addForm').addEventListener('submit',e=>{
   e.preventDefault();
   const v=$('addInput').value.trim(); if(!v) return;
-  tasks.push({id:uid(),text:v,done:false,skipped:false,week:key(week),day:addTo==='week'?null:sel,later:false,order:Date.now()});
+  tasks.push({id:uid(),text:v,p:priSel,done:false,skipped:false,week:key(week),day:addTo==='week'?null:sel,later:false,order:Date.now()});
   if(addTo==='week')tab='week';
   $('addInput').value='';save();render();
 });
@@ -528,6 +614,7 @@ function openSheet(t){
   const mode=t.later?'later':t.skipped?'skipped':t.day==null?'week':'day';
   $('oDone').hidden=mode==='later';
   $('oSkip').hidden=mode!=='day';
+  $('oUnskip').hidden=mode!=='skipped';
   $('oPick').hidden=mode!=='week'&&mode!=='day';
   $('oPickT').textContent=mode==='day'?'Move to another day':'Pick a day';
   $('oDoneT').textContent=t.done?'Not done yet':t.skipped?'I did it after all':'I did it';
@@ -535,6 +622,7 @@ function openSheet(t){
   $('oDone').classList.toggle('on',!!t.done);
   ['oSkip','oPick'].forEach(id=>$(id).classList.remove('on'));
   $('opts').hidden=mode==='later';
+  drawPriBox();
   if(mode==='later') showPanel('bring'); else $('movePanel').hidden=true;
   $('ov').classList.add('on');$('sheet').classList.add('on');
 }
@@ -602,7 +690,7 @@ $('movePanel').addEventListener('click',e=>{
   if(panelMode==='skip'){
     const v=$('edText').value.trim()||editing.text;
     editing.text=v;editing.skipped=true;editing.done=false;
-    const copy={id:uid(),text:v};place(copy,dest,panelWeek);tasks.push(copy);
+    const copy={id:uid(),text:v,p:editing.p||null};place(copy,dest,panelWeek);tasks.push(copy);editing.copyId=copy.id;
     save();closeSheet();toast('Moved to '+destName(dest,panelWeek),'skip');
   }else{
     const w=new Date(panelWeek);
@@ -621,6 +709,7 @@ $('ov').onclick=()=>{if($('bkSheet').classList.contains('on'))closeBk();else if(
 let restoreArmed=false;
 function closeBk(){$('bkSheet').classList.remove('on');$('ov').classList.remove('on')}
 $('bkBtn').onclick=()=>{
+  drawRem();
   $('bkOut').value='MYWEEK2'+JSON.stringify({tasks,buys,exps,settings});
   $('bkIn').value='';restoreArmed=false;
   $('bkRestore').textContent='Restore';$('bkRestore').classList.remove('warn');
@@ -668,6 +757,8 @@ function render(){
   });
   $('tgtWeek').hidden=view!=='week';
   $('tgtExp').hidden=view!=='exp';
+  $('tgtPri').hidden=view!=='week';
+  drawPriPick();
   $('tgtBuy').hidden=view!=='buy';
   $('addInput').placeholder=PH[view];
   document.querySelectorAll('#tgtExp button').forEach(b=>b.classList.toggle('on',+b.dataset.x===xpSel));
@@ -854,6 +945,97 @@ $('iDel').onclick=()=>{
   iItem=null;save();closeI();toast('Deleted','del');
 };
 $('iOk').onclick=closeI;
+
+/* priority pickers */
+function drawPriPick(){
+  $('tgtPri').innerHTML=[1,2,3,4].map(k=>`<button class="pp p${k} ${priSel===k?'on':''}" data-p="${k}"><i></i>${PRI[k].n}</button>`).join('');
+}
+$('tgtPri').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;priSel=priSel===+b.dataset.p?null:+b.dataset.p;drawPriPick()});
+function drawPriBox(){
+  const t=editing;
+  if(!t||t.skipped){$('priBox').innerHTML='';return}
+  $('priBox').innerHTML='<div class="lbl">Priority</div><div class="matrix">'+[1,2,3,4].map(k=>
+    `<button class="mx p${k} ${t.p===k?'on':''}" data-p="${k}"><i></i><b>${PRI[k].n}</b><small>${PRI[k].u} · ${PRI[k].i}</small></button>`).join('')+'</div>';
+}
+$('priBox').addEventListener('click',e=>{
+  const b=e.target.closest('[data-p]');if(!b||!editing)return;
+  editing.p=editing.p===+b.dataset.p?null:+b.dataset.p;save();drawPriBox();render();
+});
+
+$('oUnskip').onclick=()=>{
+  const t=editing; if(!t) return;
+  // remove the copy it made, unless that copy was already done
+  if(t.copyId){const c=tasks.find(x=>x.id===t.copyId); if(c&&!c.done) tasks=tasks.filter(x=>x!==c);}
+  t.skipped=false;t.copyId=null;save();closeSheet();toast('Back to normal','move');
+};
+
+/* ===== reminders (Android notifications) ===== */
+const LN='LocalNotifications';
+const isNative=()=>{try{const c=window.Capacitor;return !!(c&&c.nativePromise&&c.isNativePlatform&&c.isNativePlatform()&&(c.PluginHeaders||[]).some(p=>p.name===LN))}catch(e){return false}};
+const ln=(m,o)=>window.Capacitor.nativePromise(LN,m,o||{});
+const REM_TIMES=[8,9,12,15,18,21];
+function drawRem(){
+  $('remTog').classList.toggle('on',!!settings.remind);
+  $('remTimes').innerHTML=REM_TIMES.map(h=>`<button class="chip ${settings.remTimes.includes(h)?'on':''}" data-h="${h}" ${settings.remind?'':'disabled'}>${h}:00</button>`).join('');
+  $('g80Tog').classList.toggle('on',!!settings.goal80);
+  $('g80Times').innerHTML=[17,19,20,21].map(h=>`<button class="chip ${settings.g80Time===h?'on':''}" data-g8="${h}" ${settings.goal80?'':'disabled'}>${h}:00</button>`).join('');
+  $('remNote').textContent=isNative()?'':'Reminders work in the phone app, not in this preview.';
+}
+$('remTog').onclick=async()=>{
+  settings.remind=!settings.remind;
+  if(settings.remind&&isNative()){try{const r=await ln('requestPermissions');if(r&&r.display&&r.display!=='granted'){toast('Allow notifications in phone settings','del')}}catch(e){}}
+  save();drawRem();
+};
+$('g80Tog').onclick=async()=>{
+  settings.goal80=!settings.goal80;
+  if(settings.goal80&&isNative()){try{await ln('requestPermissions')}catch(e){}}
+  save();drawRem();
+};
+$('g80Times').addEventListener('click',e=>{const b=e.target.closest('[data-g8]');if(!b||b.disabled)return;settings.g80Time=+b.dataset.g8;save();drawRem()});
+$('remTimes').addEventListener('click',e=>{
+  const b=e.target.closest('[data-h]');if(!b||b.disabled)return;const h=+b.dataset.h;
+  settings.remTimes=settings.remTimes.includes(h)?settings.remTimes.filter(x=>x!==h):[...settings.remTimes,h].sort((a,b)=>a-b);
+  save();drawRem();
+});
+async function scheduleReminders(){
+  if(!isNative())return;
+  try{
+    // clear what we scheduled before
+    const pend=await ln('getPending');
+    const old=((pend&&pend.notifications)||[]).map(n=>({id:n.id}));
+    if(old.length) await ln('cancel',{notifications:old});
+    const wantUrgent=settings.remind&&settings.remTimes.length, want80=settings.goal80;
+    if(!wantUrgent&&!want80) return;
+    const perm=await ln('checkPermissions');
+    if(perm&&perm.display!=='granted'){const r=await ln('requestPermissions');if(!r||r.display!=='granted')return}
+    const now=new Date(), t0=today0(), list=[];
+    for(let d=0;d<14;d++){
+      const date=addDays(t0,d), wk=key(mondayOf(date)), di=(date.getDay()+6)%7;
+      const dayList=tasks.filter(t=>t.week===wk&&t.day===di);
+      const g=goal80Info(dayList);
+      if(want80&&g.total>=2&&g.need>0){
+        const at=new Date(date);at.setHours(settings.g80Time,0,0,0);
+        if(at>now) list.push({id:2000+d,title:g.need===1?'1 more task to reach 80%':g.need+' more tasks to reach 80%',
+          body:`Done ${g.done} of ${g.total} today. Finish ${g.need===1?'it':'them'} now, or plan the rest for another day.`,
+          schedule:{at:at.toISOString(),allowWhileIdle:true}});
+      }
+      if(!wantUrgent) continue;
+      const urgent=tasks.filter(t=>t.week===wk&&!t.done&&!t.skipped&&(t.p===1||t.p===3)&&(t.day===di||t.day==null));
+      if(!urgent.length) continue;
+      urgent.sort(byPri);
+      const names=urgent.slice(0,3).map(t=>t.text).join(', ')+(urgent.length>3?'…':'');
+      settings.remTimes.forEach((h,i)=>{
+        const at=new Date(date);at.setHours(h,0,0,0);
+        if(at<=now) return;
+        list.push({id:1000+d*10+i,title:urgent.length===1?'1 urgent task to do':urgent.length+' urgent tasks to do',
+          body:names,schedule:{at:at.toISOString(),allowWhileIdle:true}});
+      });
+    }
+    if(list.length) await ln('schedule',{notifications:list});
+  }catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleReminders()});
+setTimeout(scheduleReminders,1500);
 
 render();
 </script>

@@ -2,5 +2,10 @@
   "appId": "com.myweek.notebook",
   "appName": "My Week",
   "webDir": "www",
-  "backgroundColor": "#0d1330"
+  "backgroundColor": "#0d1330",
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#ff7eb6"
+    }
+  }
 }
