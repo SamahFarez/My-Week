@@ -5,7 +5,8 @@
   "backgroundColor": "#0d1330",
   "plugins": {
     "LocalNotifications": {
-      "iconColor": "#ff7eb6"
+      "smallIcon": "ic_stat_myweek",
+      "iconColor": "#FF7EB6"
     }
   }
 }

@@ -1,0 +1,37 @@
+{
+  "id": "my-week",
+  "name": "My Week",
+  "nameAr": "أسبوعي",
+  "cat": "plan",
+  "icon": "athar-icon.png",
+  "c1": "#FF7EB6",
+  "c2": "#7A5CFF",
+  "version": "1.0",
+  "tagline": {
+    "en": "Your weekly to-do notebook, sorted by priority",
+    "fr": "Ton carnet de tâches de la semaine, trié par priorité",
+    "ar": "دفتر مهامك الأسبوعي، مرتب حسب الأولوية"
+  },
+  "desc": {
+    "en": "Write down everything for the week, then place each task on a day. Sort by urgent and important, tick tasks off, and push the rest to another day. Also includes a shopping list by category and a New experiences tracker with XP and levels.",
+    "fr": "Note tout ce que tu as à faire cette semaine, puis place chaque tâche sur un jour. Trie par urgent et important, coche ce qui est fait et reporte le reste à un autre jour. Inclut aussi une liste de courses par catégorie et un suivi des nouvelles expériences avec XP et niveaux.",
+    "ar": "اكتب كل ما عليك هذا الأسبوع، ثم ضع كل مهمة في يومها. رتّب حسب العاجل والمهم، وأشّر على ما أنجزته، وأجّل الباقي ليوم آخر. يضم أيضًا قائمة مشتريات حسب الفئة ومتابعة للتجارب الجديدة بنقاط الخبرة والمستويات."
+  },
+  "changes": {
+    "en": [
+      "Reminders for single tasks, plus urgent reminders every 30 minutes",
+      "Notifications now show the My Week logo in pink",
+      "The back gesture closes menus instead of leaving the app"
+    ],
+    "fr": [
+      "Rappels pour chaque tâche, et rappels urgents toutes les 30 minutes",
+      "Les notifications affichent le logo My Week en rose",
+      "Le geste retour ferme les menus au lieu de quitter l'app"
+    ],
+    "ar": [
+      "تذكيرات لكل مهمة، وتذكيرات للمهام العاجلة كل 30 دقيقة",
+      "الإشعارات تظهر الآن بشعار My Week باللون الوردي",
+      "إيماءة الرجوع تغلق القوائم بدل الخروج من التطبيق"
+    ]
+  }
+}
