@@ -1,12 +1,12 @@
 {
   "id": "my-week",
-  "name": "My Week",
-  "nameAr": "أسبوعي",
+  "name": "Sa'y",
+  "nameAr": "سعي",
   "cat": "plan",
   "icon": "athar-icon.png",
-  "c1": "#FF7EB6",
-  "c2": "#7A5CFF",
-  "version": "1.0",
+  "c1": "#F3C6F0",
+  "c2": "#121A44",
+  "version": "1.1",
   "tagline": {
     "en": "Your weekly to-do notebook, sorted by priority",
     "fr": "Ton carnet de tâches de la semaine, trié par priorité",
@@ -19,19 +19,19 @@
   },
   "changes": {
     "en": [
-      "Reminders for single tasks, plus urgent reminders every 30 minutes",
-      "Notifications now show the My Week logo in pink",
-      "The back gesture closes menus instead of leaving the app"
+      "New name and logo: سعي in Ruqaa calligraphy",
+      "Soft moving background with stars",
+      "Clearer add bar with priority icons"
     ],
     "fr": [
-      "Rappels pour chaque tâche, et rappels urgents toutes les 30 minutes",
-      "Les notifications affichent le logo My Week en rose",
-      "Le geste retour ferme les menus au lieu de quitter l'app"
+      "Nouveau nom et logo : سعي en calligraphie Ruqaa",
+      "Fond animé tout doux avec des étoiles",
+      "Barre d'ajout plus claire avec des icônes de priorité"
     ],
     "ar": [
-      "تذكيرات لكل مهمة، وتذكيرات للمهام العاجلة كل 30 دقيقة",
-      "الإشعارات تظهر الآن بشعار My Week باللون الوردي",
-      "إيماءة الرجوع تغلق القوائم بدل الخروج من التطبيق"
+      "اسم وشعار جديدان: سعي بخط الرقعة",
+      "خلفية متحركة هادئة مع نجوم",
+      "شريط إضافة أوضح مع أيقونات الأولوية"
     ]
   }
 }

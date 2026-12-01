@@ -1,8 +1,8 @@
 {
   "appId": "com.myweek.notebook",
-  "appName": "My Week",
+  "appName": "سعي",
   "webDir": "www",
-  "backgroundColor": "#0d1330",
+  "backgroundColor": "#121a44",
   "plugins": {
     "LocalNotifications": {
       "smallIcon": "ic_stat_myweek",

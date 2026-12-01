@@ -1,4 +1,4 @@
-# My Week
+# سعي (Sa'y)
 
 A simple weekly to-do notebook (Capacitor Android app).
 
