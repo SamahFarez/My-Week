@@ -332,6 +332,38 @@ svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-l
 .g80 b{flex:none;color:var(--text);font-size:12.5px}
 .g80.ok{color:var(--done)}
 .g80.ok .g80bar i{background:var(--done)}
+
+.remrow{display:flex;align-items:center;gap:10px}
+.timebox{flex:1;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 12px;height:50px;color:var(--muted)}
+.timebox.on{border-color:var(--pink);color:var(--pink2)}
+.timebox svg{width:20px;height:20px;flex:none}
+.timebox input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font:inherit;font-size:17px;font-weight:700;color-scheme:dark}
+.remrow .act{flex:none;width:auto;padding:0 16px;color:#ff8a8a}
+.rtag{flex:none;display:flex;align-items:center;gap:3px;font-size:11px;font-weight:800;color:var(--pink2);margin-right:2px}
+.rtag svg{width:13px;height:13px}
+
+/* add bar: clearer destination + priority */
+.target.dest{gap:6px;padding:0 2px 8px;font-size:13px}
+.dlbl{color:var(--muted);font-weight:700;font-size:12px;margin-right:2px}
+.dbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:36px;border-radius:12px;background:#ffffff0c;border:1.5px solid var(--line);color:var(--muted)!important;font-weight:700;font-size:13.5px!important;text-decoration:none!important;padding:0 10px!important}
+.dbtn svg{width:16px;height:16px}
+.dbtn.on{background:#ff7eb62b;border-color:var(--pink);color:var(--pink2)!important}
+.dbtn.wk.on{background:#7fb0ff2b;border-color:var(--sort);color:var(--sort)!important}
+.pripick{padding:0 2px 8px!important}
+.pp{height:34px;padding:0 11px!important;border:1.5px solid transparent;font-size:13px!important;gap:5px}
+.pp svg{width:15px;height:15px;stroke-width:2.4}
+.pp.p1{border-color:#ff5c8a66;color:#ff8fb0!important;background:#ff5c8a14}
+.pp.p2{border-color:#a98bff66;color:#c6b3ff!important;background:#a98bff14}
+.pp.p3{border-color:#ffb35c66;color:#ffc98c!important;background:#ffb35c14}
+.pp.p4{border-color:#7e88b866;color:#b5bde6!important;background:#7e88b814}
+.pp.on.p1{background:var(--p1);border-color:var(--p1);color:#2a0d1c!important}
+.pp.on.p2{background:var(--p2);border-color:var(--p2);color:#1d1240!important}
+.pp.on.p3{background:var(--p3);border-color:var(--p3);color:#2e1a03!important}
+.pp.on.p4{background:var(--p4);border-color:var(--p4);color:#10183c!important}
+.app{padding-bottom:calc(env(safe-area-inset-bottom) + 200px)}
+.target.pripick{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;overflow:visible}
+.pripick .pp{justify-content:center;padding:0 4px!important;font-size:12.5px!important;gap:4px;min-width:0;white-space:nowrap}
+.pripick .pp svg{width:14px;height:14px;flex:none}
 </style>
 </head>
 <body>
@@ -348,6 +380,10 @@ svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-l
   <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
   <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
 </svg>
@@ -375,8 +411,10 @@ svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-l
 
 <div class="addbar">
   <div class="addin">
+    <div class="target dest" id="tgtWeek"><span class="dlbl">Add to</span>
+      <button class="dbtn" id="dDay"><svg><use href="#i-cal"/></svg><span id="tgtName"></span></button>
+      <button class="dbtn wk" id="dWeek"><svg><use href="#i-list"/></svg>This week</button></div>
     <div class="target pripick" id="tgtPri"></div>
-    <div class="target" id="tgtWeek">Adding to <b id="tgtName"></b><button id="tgtReset">change</button></div>
     <div class="target catpick" id="tgtBuy" hidden></div>
     <div class="target xppick" id="tgtExp" hidden>Worth <button data-x="10">+10</button><button data-x="25">+25</button><button data-x="50">+50</button>XP</div>
     <form class="row" id="addForm" autocomplete="off">
@@ -391,6 +429,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-l
   <div class="grab"></div>
   <textarea id="edText" rows="2"></textarea>
   <div id="priBox"></div>
+  <div id="remBox"></div>
   <div class="opts" id="opts">
     <button class="opt g-done" id="oDone"><span class="ic"><svg><use href="#i-check"/></svg></span><span><b id="oDoneT">I did it</b><small id="oDoneS">Mark it as done</small></span></button>
     <button class="opt g-move" id="oUnskip"><span class="ic"><svg><use href="#i-undo"/></svg></span><span><b>Undo not today</b><small>Bring it back as a normal task</small></span></button>
@@ -424,8 +463,11 @@ svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-l
   <h3 class="bkh">Reminders</h3>
   <div class="bknote">Get a notification when you still have <b style="color:var(--p1)">Do now</b> or <b style="color:var(--p3)">Quick</b> tasks not done.</div>
   <button class="remtog" id="remTog"><span>Urgent task reminders</span><i></i></button>
-  <div class="lbl">Remind me at</div>
-  <div class="remtimes" id="remTimes"></div>
+  <div class="lbl">How often</div>
+  <div class="remtimes" id="remMode" style="grid-template-columns:repeat(4,1fr)"></div>
+  <div id="remTimesWrap"><div class="lbl">Remind me at</div>
+  <div class="remtimes" id="remTimes"></div></div>
+  <div class="bknote" id="remHours" style="margin-top:6px">Only between 8:00 and 22:00, never at night.</div>
   <button class="remtog" id="g80Tog" style="margin-top:14px"><span>80/20 evening check</span><i></i></button>
   <div class="bknote" style="margin-top:6px">Tells you how many tasks are left to reach 80% of your day, so you finish them or plan them for another day.</div>
   <div class="remtimes" id="g80Times" style="grid-template-columns:repeat(4,1fr)"></div>
@@ -451,7 +493,7 @@ const $=id=>document.getElementById(id);
 
 let tasks=[];
 try{tasks=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){tasks=[]}
-let buys=[],exps=[],settings={remind:true,remTimes:[9,18],goal80:true,g80Time:20,goal:1000,view:'week',cats:['Room','Clothes','Skincare','Food','Other']};
+let buys=[],exps=[],settings={remind:true,remMode:'times',remTimes:[9,18],goal80:true,g80Time:20,goal:1000,view:'week',cats:['Room','Clothes','Skincare','Food','Other']};
 try{buys=JSON.parse(localStorage.getItem('myweek.buy'))||[]}catch(e){}
 try{exps=JSON.parse(localStorage.getItem('myweek.exp'))||[]}catch(e){}
 try{settings=Object.assign(settings,JSON.parse(localStorage.getItem('myweek.set'))||{})}catch(e){}
@@ -490,7 +532,7 @@ const XMARK='<svg viewBox="0 0 24 24" stroke="#2a0d1c" stroke-width="3.2"><path 
 function row(t,kind){
   if(kind==='later') return `<div class="task" data-id="${t.id}"><span class="dot"></span><button class="txt" data-a="open">${esc(t.text)}</button><button class="bring" data-a="bring">Add to this week</button></div>`;
   const box=t.skipped?`<span class="chk x">${XMARK}</span>`:`<button class="chk" data-a="toggle" aria-label="Mark done">${CHECK}</button>`;
-  return `<div class="task ${t.done?'done':t.skipped?'skipped':''} ${t.p?'p'+t.p:''}" data-id="${t.id}">${box}<button class="txt" data-a="open">${esc(t.text)}</button>${t.p&&!t.done&&!t.skipped?`<span class="ptag p${t.p}">${PRI[t.p].n}</span>`:''}</div>`;
+  return `<div class="task ${t.done?'done':t.skipped?'skipped':''} ${t.p?'p'+t.p:''}" data-id="${t.id}">${box}<button class="txt" data-a="open">${esc(t.text)}</button>${t.remindAt&&!t.done&&!t.skipped&&t.day!=null?`<span class="rtag"><svg><use href="#i-bell"/></svg>${t.remindAt}</span>`:''}${t.p&&!t.done&&!t.skipped?`<span class="ptag p${t.p}">${PRI[t.p].n}</span>`:''}</div>`;
 }
 
 function goal80Info(list){
@@ -541,8 +583,8 @@ function renderWeek(){
   h+='</div>';
   $('list').innerHTML=h;
 
-  $('tgtName').textContent=addTo==='week'?'This week':DAYS[sel];
-  $('tgtReset').textContent=addTo==='week'?'switch to '+DAYS[sel]:'switch to This week';
+  $('tgtName').textContent=DAYS[sel];
+  $('dDay').classList.toggle('on',addTo!=='week');$('dWeek').classList.toggle('on',addTo==='week');
 }
 
 /* move a task somewhere */
@@ -600,7 +642,8 @@ $('addForm').addEventListener('submit',e=>{
   $('addInput').value='';save();render();
 });
 /* add to buy / exp lists (runs first, see addForm capture below) */
-$('tgtReset').onclick=()=>{addTo=addTo==='week'?'day':'week';if(addTo==='week')tab='week';render()};
+$('dDay').onclick=()=>{addTo='day';render()};
+$('dWeek').onclick=()=>{addTo='week';tab='week';render()};
 
 /* week nav */
 $('prev').onclick=()=>{week=addDays(week,-7);render()};
@@ -623,8 +666,9 @@ function openSheet(t){
   ['oSkip','oPick'].forEach(id=>$(id).classList.remove('on'));
   $('opts').hidden=mode==='later';
   drawPriBox();
+  drawRemBox();
   if(mode==='later') showPanel('bring'); else $('movePanel').hidden=true;
-  $('ov').classList.add('on');$('sheet').classList.add('on');
+  showLayer('sheet');
 }
 let panelWeek=null;
 function showPanel(mode){
@@ -664,7 +708,7 @@ $('pPrev').onclick=()=>{if(key(panelWeek)>key(thisMonday())){panelWeek=addDays(p
 $('pNext').onclick=()=>{panelWeek=addDays(panelWeek,7);drawPanel()};
 function closeSheet(){
   if(editing){const v=$('edText').value.trim();if(v&&v!==editing.text){editing.text=v;save()}}
-  editing=null;$('ov').classList.remove('on');$('sheet').classList.remove('on');render();
+  editing=null;hideLayer('sheet');render();
 }
 function togglePanel(btn,mode){
   const open=!$('movePanel').hidden&&panelMode===mode;
@@ -707,13 +751,13 @@ $('ov').onclick=()=>{if($('bkSheet').classList.contains('on'))closeBk();else if(
 
 /* backup & restore */
 let restoreArmed=false;
-function closeBk(){$('bkSheet').classList.remove('on');$('ov').classList.remove('on')}
+function closeBk(){hideLayer('bkSheet')}
 $('bkBtn').onclick=()=>{
   drawRem();
   $('bkOut').value='MYWEEK2'+JSON.stringify({tasks,buys,exps,settings});
   $('bkIn').value='';restoreArmed=false;
   $('bkRestore').textContent='Restore';$('bkRestore').classList.remove('warn');
-  $('ov').classList.add('on');$('bkSheet').classList.add('on');
+  showLayer('bkSheet');
 };
 $('bkClose').onclick=closeBk;
 $('bkCopy').onclick=async()=>{
@@ -766,7 +810,9 @@ function render(){
 }
 $('views').addEventListener('click',e=>{
   const b=e.target.closest('.vbtn');if(!b)return;
-  view=b.dataset.v;settings.view=view;save();render();window.scrollTo(0,0);
+  const prev=view;view=b.dataset.v;settings.view=view;save();
+  if(prev==='week'&&view!=='week')pushLayer();else if(prev!=='week'&&view==='week')dropLayer();
+  render();window.scrollTo(0,0);
 });
 $('tgtExp').addEventListener('click',e=>{const b=e.target.closest('button');if(b){xpSel=+b.dataset.x;render()}});
 
@@ -904,7 +950,7 @@ function openI(t,kind,cat){
   if(t)$('iText').value=t.text;
   if(kind==='newcat')$('iText').value='';
   if(kind==='catedit')$('iText').value=cat;
-  drawI();$('ov').classList.add('on');$('iSheet').classList.add('on');
+  drawI();showLayer('iSheet');
 }
 function closeI(){
   const nv=$('iText').value.trim().slice(0,24);
@@ -918,7 +964,7 @@ function closeI(){
   }
   iKind=null;iCat=null;
   if(iItem){const v=$('iText').value.trim();if(v)iItem.text=v;save()}
-  iItem=null;$('iSheet').classList.remove('on');$('ov').classList.remove('on');render();
+  iItem=null;hideLayer('iSheet');render();
 }
 $('iBody').addEventListener('click',e=>{
   const c=e.target.closest('button');if(!c)return;
@@ -930,7 +976,7 @@ $('iBody').addEventListener('click',e=>{
     const t=iItem;
     if(iKind==='buy'){t.done=!t.done;t.order=Date.now();closeI();return}
     const v=$('iText').value.trim();if(v)t.text=v;
-    iItem=null;$('iSheet').classList.remove('on');$('ov').classList.remove('on');
+    iItem=null;hideLayer('iSheet');
     if(t.done){t.done=false;t.doneAt=null;save();render()}else finishExp(t);
   }
 });
@@ -939,7 +985,7 @@ $('iDel').onclick=()=>{
     const c=iCat;settings.cats=settings.cats.filter(x=>x!==c);ensureOther();
     buys.forEach(b=>{if(b.cat===c)b.cat='Other'});
     if(buyFilter===c)buyFilter='all';iKind=null;iCat=null;save();
-    $('iSheet').classList.remove('on');$('ov').classList.remove('on');render();toast('Category deleted','del');return;
+    hideLayer('iSheet');render();toast('Category deleted','del');return;
   }
   if(iKind==='buy')buys=buys.filter(x=>x!==iItem);else exps=exps.filter(x=>x!==iItem);
   iItem=null;save();closeI();toast('Deleted','del');
@@ -948,7 +994,8 @@ $('iOk').onclick=closeI;
 
 /* priority pickers */
 function drawPriPick(){
-  $('tgtPri').innerHTML=[1,2,3,4].map(k=>`<button class="pp p${k} ${priSel===k?'on':''}" data-p="${k}"><i></i>${PRI[k].n}</button>`).join('');
+  const PIC={1:'bolt',2:'cal',3:'clock',4:'down'};
+  $('tgtPri').innerHTML=[1,2,3,4].map(k=>`<button class="pp p${k} ${priSel===k?'on':''}" data-p="${k}"><svg><use href="#i-${PIC[k]}"/></svg>${PRI[k].n}</button>`).join('');
 }
 $('tgtPri').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;priSel=priSel===+b.dataset.p?null:+b.dataset.p;drawPriPick()});
 function drawPriBox(){
@@ -976,6 +1023,9 @@ const ln=(m,o)=>window.Capacitor.nativePromise(LN,m,o||{});
 const REM_TIMES=[8,9,12,15,18,21];
 function drawRem(){
   $('remTog').classList.toggle('on',!!settings.remind);
+  const md=settings.remMode||'times';
+  $('remMode').innerHTML=[[30,'30 min'],[60,'1 hour'],[120,'2 hours'],['times','Set times']].map(([v,l])=>`<button class="chip ${String(md)===String(v)?'on':''}" data-m="${v}" ${settings.remind?'':'disabled'}>${l}</button>`).join('');
+  $('remTimesWrap').hidden=md!=='times';$('remHours').hidden=md==='times';
   $('remTimes').innerHTML=REM_TIMES.map(h=>`<button class="chip ${settings.remTimes.includes(h)?'on':''}" data-h="${h}" ${settings.remind?'':'disabled'}>${h}:00</button>`).join('');
   $('g80Tog').classList.toggle('on',!!settings.goal80);
   $('g80Times').innerHTML=[17,19,20,21].map(h=>`<button class="chip ${settings.g80Time===h?'on':''}" data-g8="${h}" ${settings.goal80?'':'disabled'}>${h}:00</button>`).join('');
@@ -992,50 +1042,115 @@ $('g80Tog').onclick=async()=>{
   save();drawRem();
 };
 $('g80Times').addEventListener('click',e=>{const b=e.target.closest('[data-g8]');if(!b||b.disabled)return;settings.g80Time=+b.dataset.g8;save();drawRem()});
+$('remMode').addEventListener('click',e=>{
+  const b=e.target.closest('[data-m]');if(!b||b.disabled)return;
+  settings.remMode=b.dataset.m==='times'?'times':+b.dataset.m;save();drawRem();
+});
 $('remTimes').addEventListener('click',e=>{
   const b=e.target.closest('[data-h]');if(!b||b.disabled)return;const h=+b.dataset.h;
   settings.remTimes=settings.remTimes.includes(h)?settings.remTimes.filter(x=>x!==h):[...settings.remTimes,h].sort((a,b)=>a-b);
   save();drawRem();
 });
+const NOTIF={smallIcon:'ic_stat_myweek',largeIcon:'ic_large_myweek',iconColor:'#FF7EB6',channelId:'myweek'};
+let channelMade=false;
 async function scheduleReminders(){
   if(!isNative())return;
   try{
-    // clear what we scheduled before
     const pend=await ln('getPending');
     const old=((pend&&pend.notifications)||[]).map(n=>({id:n.id}));
     if(old.length) await ln('cancel',{notifications:old});
-    const wantUrgent=settings.remind&&settings.remTimes.length, want80=settings.goal80;
-    if(!wantUrgent&&!want80) return;
+    const now=new Date(), t0=today0(), list=[];
+    const mode=settings.remMode||'times';
+    const wantUrgent=settings.remind&&(mode!=='times'||settings.remTimes.length), want80=settings.goal80;
+    const withRem=tasks.filter(t=>t.remindAt&&t.day!=null&&t.week&&!t.done&&!t.skipped);
+    if(!wantUrgent&&!want80&&!withRem.length) return;
     const perm=await ln('checkPermissions');
     if(perm&&perm.display!=='granted'){const r=await ln('requestPermissions');if(!r||r.display!=='granted')return}
-    const now=new Date(), t0=today0(), list=[];
+    if(!channelMade){
+      try{await ln('createChannel',{id:'myweek',name:'My Week reminders',description:'Urgent tasks, task reminders and the 80% check',importance:5,visibility:1,lights:true,lightColor:'#FF7EB6',vibration:true});channelMade=true}catch(e){}
+    }
+    const add=(id,title,body,at)=>{if(at>now)list.push(Object.assign({id,title,body,schedule:{at:at.toISOString(),allowWhileIdle:true}},NOTIF))};
     for(let d=0;d<14;d++){
       const date=addDays(t0,d), wk=key(mondayOf(date)), di=(date.getDay()+6)%7;
       const dayList=tasks.filter(t=>t.week===wk&&t.day===di);
       const g=goal80Info(dayList);
       if(want80&&g.total>=2&&g.need>0){
         const at=new Date(date);at.setHours(settings.g80Time,0,0,0);
-        if(at>now) list.push({id:2000+d,title:g.need===1?'1 more task to reach 80%':g.need+' more tasks to reach 80%',
-          body:`Done ${g.done} of ${g.total} today. Finish ${g.need===1?'it':'them'} now, or plan the rest for another day.`,
-          schedule:{at:at.toISOString(),allowWhileIdle:true}});
+        add(2000+d,g.need===1?'1 more task to reach 80%':g.need+' more tasks to reach 80%',
+          `Done ${g.done} of ${g.total} today. Finish ${g.need===1?'it':'them'} now, or plan the rest for another day.`,at);
       }
       if(!wantUrgent) continue;
       const urgent=tasks.filter(t=>t.week===wk&&!t.done&&!t.skipped&&(t.p===1||t.p===3)&&(t.day===di||t.day==null));
       if(!urgent.length) continue;
       urgent.sort(byPri);
+      const title=urgent.length===1?'1 urgent task to do':urgent.length+' urgent tasks to do';
       const names=urgent.slice(0,3).map(t=>t.text).join(', ')+(urgent.length>3?'…':'');
-      settings.remTimes.forEach((h,i)=>{
-        const at=new Date(date);at.setHours(h,0,0,0);
-        if(at<=now) return;
-        list.push({id:1000+d*10+i,title:urgent.length===1?'1 urgent task to do':urgent.length+' urgent tasks to do',
-          body:names,schedule:{at:at.toISOString(),allowWhileIdle:true}});
-      });
+      if(mode==='times'){
+        settings.remTimes.forEach((h,i)=>{const at=new Date(date);at.setHours(h,0,0,0);add(10000+d*100+i,title,names,at)});
+      }else if(d<4){            // repeating: next 4 days, 8:00–22:00
+        let slot=0;
+        for(let m=8*60;m<=22*60;m+=mode){const at=new Date(date);at.setHours(0,m,0,0);add(10000+d*100+slot++,title,names,at)}
+      }
     }
-    if(list.length) await ln('schedule',{notifications:list});
+    // reminders set on single tasks
+    withRem.forEach((t,i)=>{
+      if(i>300) return;
+      const [hh,mm]=t.remindAt.split(':').map(Number);
+      const at=addDays(new Date(t.week+'T00:00:00'),t.day);at.setHours(hh,mm,0,0);
+      if(at-now>40*864e5) return;
+      add(50000+i,t.text,t.p?PRI[t.p].n+' · reminder from My Week':'Reminder from My Week',at);
+    });
+    if(list.length) await ln('schedule',{notifications:list.slice(0,480)});
   }catch(e){}
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleReminders()});
 setTimeout(scheduleReminders,1500);
+
+function drawRemBox(){
+  const t=editing;
+  if(!t||t.skipped||t.later||t.done){$('remBox').innerHTML='';return}
+  if(t.day==null){$('remBox').innerHTML='<div class="lbl">Remind me</div><div class="bknote">Pick a day for this task to set a reminder.</div>';return}
+  $('remBox').innerHTML=`<div class="lbl">Remind me</div><div class="remrow">
+    <label class="timebox ${t.remindAt?'on':''}"><svg><use href="#i-bell"/></svg><input type="time" id="tRem" value="${t.remindAt||''}"></label>
+    ${t.remindAt?'<button class="act" id="tRemClr">Remove</button>':'<span class="bknote" style="margin:0">Tap to choose a time</span>'}</div>`;
+  $('tRem').onchange=()=>{const v=$('tRem').value;editing.remindAt=v||null;save();drawRemBox();render();if(v)toast('Reminder at '+v,'move')};
+  const c=$('tRemClr');if(c)c.onclick=()=>{editing.remindAt=null;save();drawRemBox();render()};
+}
+
+/* ===== phone back gesture: close sheets / go back to Week instead of leaving ===== */
+let layerDepth=0, ignorePop=0, popping=false;
+function pushLayer(){layerDepth++;try{history.pushState({mw:layerDepth},'')}catch(e){}}
+function dropLayer(){
+  if(layerDepth<=0)return;
+  layerDepth--;
+  if(!popping){ignorePop++;try{history.back()}catch(e){ignorePop--}}
+}
+function showLayer(id){$('ov').classList.add('on');$(id).classList.add('on');pushLayer()}
+function hideLayer(id){const was=$(id).classList.contains('on');$(id).classList.remove('on');$('ov').classList.remove('on');if(was)dropLayer()}
+window.addEventListener('popstate',()=>{
+  if(ignorePop>0){ignorePop--;return}
+  popping=true;
+  try{
+    if($('bkSheet').classList.contains('on'))closeBk();
+    else if($('iSheet').classList.contains('on'))closeI();
+    else if($('sheet').classList.contains('on'))closeSheet();
+    else if(view!=='week'){view='week';settings.view=view;save();render();window.scrollTo(0,0);dropLayer()}
+    else layerDepth=Math.max(0,layerDepth-1);
+  }finally{popping=false}
+});
+if(view!=='week')pushLayer();
+
+/* ===== keep the keyboard open when tapping buttons in the add bar ===== */
+let kbWasOpen=false;
+document.querySelector('.addin').addEventListener('pointerdown',e=>{
+  kbWasOpen=document.activeElement===$('addInput');
+},true);
+document.querySelector('.addin').addEventListener('mousedown',e=>{
+  if(e.target.closest('button')&&document.activeElement===$('addInput'))e.preventDefault();
+},true);
+document.querySelector('.addin').addEventListener('click',e=>{
+  if(kbWasOpen&&e.target.closest('button')&&document.activeElement!==$('addInput')){try{$('addInput').focus({preventScroll:true})}catch(x){$('addInput').focus()}}
+},false);
 
 render();
 </script>
